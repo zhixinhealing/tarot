@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>芝心聊癒｜塔羅牌義手冊</title>
+<link rel="stylesheet" href="learn.css">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@500&display=swap">
 <style>
@@ -200,6 +201,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 #bd2 .bslot{border-width:1px;background:var(--panel)}
 #bd2 .baux{position:absolute;transform:translate(-50%,-50%) rotate(16deg);aspect-ratio:5/7;z-index:3;border:1.5px solid var(--hl);border-radius:6px;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.3);background:var(--panel)}
 #bd2 .baux .face{position:absolute;inset:0}
+#bd2 .baux.blena{transform:translate(-50%,-50%);border-color:#7a6fae;z-index:4}
+.pvln{display:flex;gap:3px;justify-content:center;margin-top:4px}.pvln .pc{width:40px;border-color:#7a6fae}
 #bd2 .baux.bmind{transform:translate(-50%,-50%) rotate(-8deg);border-color:#b0833f;z-index:2}
 .rrow .pl b.mk2{background:#b0833f;font-family:var(--body);font-size:.62rem}
 .rmind{padding-left:18px}
@@ -208,8 +211,23 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .pvl.in{color:var(--accent,#b0833f)}
 .raux{padding-left:18px}
 .rrow .pl b.ax{background:var(--hl);font-family:var(--body);font-size:.62rem}
+.rrow .pl b.hs{background:#6f8f6a;font-family:var(--body);font-size:.62rem}
+.rrow.rhouse{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;margin-top:-2px}
+.rrow.rhouse .hc{grid-column:2/3;min-width:0}.hdraw{border:1px solid #6f8f6a;background:none;color:#4f6f4a;border-radius:999px;padding:3px 10px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+#bd2 .baux.bhouse{transform:translate(-50%,-50%);border:1.5px solid #6f8f6a;z-index:2}
+.face.hface{font-size:.6rem}
+#bd2 .bslot .hb{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:.55rem;line-height:1.2;padding:1px 2px;background:rgba(60,80,55,.85);color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-weight:400}
 .rrow .pl b.in{background:#b0833f;font-family:var(--body);font-size:.62rem}
 .rrow .pl small{display:block;font-size:.7rem;color:var(--muted)}
+.lnabox{display:flex;flex-direction:column;gap:6px;border:1px dashed #7a6fae;border-radius:10px;padding:10px}
+.lnaon{display:flex;gap:6px;align-items:center;font-size:.88rem;font-weight:700;color:#6a5fa0;cursor:pointer}
+.lnatop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px}.lnwon{font-weight:600}
+.lnpair.lw{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.lnwn{display:flex;gap:4px;flex-wrap:wrap}.lnwn .mchip{padding:2px 10px}
+.lnwrow{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed #7a6fae}.lnwrow .pc{width:52px;border-color:#7a6fae}
+.rrow .pl b.ln{background:#7a6fae;font-family:var(--body);font-size:.62rem}
+.lngrp{border-top:1px dotted var(--line,#ccc);padding-top:6px;display:flex;flex-direction:column;gap:6px}.lnhd{display:flex;gap:6px;align-items:center;font-size:.85rem}.lnhd select{flex:1;min-width:0}.lnb{flex:none;width:22px;height:22px;border-radius:50%;background:#7a6fae;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.62rem}.lnpair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lnpair.l3{grid-template-columns:1fr 1fr 1fr}.lnone{display:flex;flex-direction:column;gap:2px;min-width:0}.lnone select{width:100%;min-width:0}.lnone small{font-size:.7rem;color:var(--muted)}
+.rrow.rlena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:4px 0;border-top:1px dotted var(--line,#ccc)}.rrow.rlena .pl{grid-column:1/-1;justify-content:flex-start}.rrow.rlena .pl span{flex:1}.rrow.rlena select{min-width:0;width:100%}
+.pvl.ln{color:#6a5fa0}
 .xb{border:0;background:none;color:var(--muted);font-size:.85rem;padding:0 4px;cursor:pointer;flex:none}
 .lnk{border:0;background:none;color:var(--line);font-size:.8rem;font-weight:700;padding:2px 0;cursor:pointer;text-align:left}
 .auxadd{padding-left:28px;margin-top:-2px}
@@ -305,7 +323,7 @@ details.dold[open]{padding-bottom:10px}
 .mchip:focus-visible{outline:2px solid var(--line);outline-offset:2px}
 .dmdta{width:100%;font-family:ui-monospace,monospace;font-size:.78rem;margin-top:6px}
 .dsense ul{margin:0;padding-left:1.1em}
-.dsense li{font-size:.9rem}
+.dsense li{font-size:.9rem;white-space:pre-line}
 #dEd{display:flex;flex-direction:column;gap:12px}
 details.dold{margin-top:4px}
 .dmh2{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -360,6 +378,13 @@ html.wide .drestd>summary{display:none}
 .drep>span{display:flex;align-items:center;gap:6px;font-size:.82rem;background:var(--bg,#f3f1f6);border-radius:10px;padding:4px 8px 4px 4px}
 .drep .pc.mini{width:22px}
 .kpi.dkpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible!important;gap:4px}
+.tabs .tab{flex:none;padding:9px 2px;white-space:nowrap;font-size:.88rem}
+html.wide .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.chips.cardmode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:6px}
+.chips.cardmode .chip{text-align:center;padding:7px 2px;white-space:nowrap}
+html.wide .chips.cardmode{grid-template-columns:repeat(7,minmax(0,1fr))}
+.chips.cardmode .chipbr{display:none}
 @media (max-width:440px){.pos{grid-template-columns:1fr}.ctab .row{grid-template-columns:64px 1fr 1fr}.els{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .syfold{border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:0}
@@ -399,7 +424,7 @@ html.wide .syin>*{break-inside:avoid;margin-bottom:12px}
     <h1>芝心聊癒｜塔羅牌義手冊</h1>
     <p>78 張偉特塔羅 ‧ 正逆位 ‧ 解牌筆記</p>
     <button type="button" class="lay" id="layBtn" aria-pressed="false">🖥 切換成電腦版</button>
-    <a href="case.html" style="display:inline-block;margin:8px 0 0 6px;font-size:.85rem;font-weight:700;color:var(--line);border:1px solid var(--rule);border-radius:999px;padding:5px 14px;text-decoration:none;background:var(--panel)">📝 塔羅個案簿 →</a>
+    <a href="https://claude.ai/artifact/Fo91VuZMkdjVNRAkZwCjcr" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:.85rem;color:var(--line);text-underline-offset:3px">→ 另一頁：「芝心聊癒｜塔羅課程筆記」</a>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="頁面分類">
@@ -409,10 +434,11 @@ html.wide .syin>*{break-inside:avoid;margin-bottom:12px}
     <button class="tab" type="button" role="tab" id="tab-spr" data-t="spr">牌陣</button>
     <button class="tab" type="button" role="tab" id="tab-rv" data-t="rv">復盤</button>
     <button class="tab" type="button" role="tab" id="tab-diary" data-t="diary">日記</button>
+    <button class="tab" type="button" role="tab" id="tab-learn" data-t="learn">闖關學習</button>
   </nav>
 
   <section id="spr" class="rx" hidden>
-    <div class="rintro">選一個牌陣，把抽到的牌和心態牌選進去，填好心得就能存成一筆占卜紀錄；也可以按下方按鈕到「塔羅個案簿」記錄。</div>
+    <div class="rintro">選一個牌陣，把抽到的牌和心態牌選進去，填好心得就能存成一筆占卜紀錄；也可以按下方按鈕到「塔羅個案簿」記錄。牌陣的詳細說明和講義範例在<a href="https://claude.ai/artifact/Fo91VuZMkdjVNRAkZwCjcr" target="_blank" rel="noopener">「課程筆記」的牌陣分頁</a>。</div>
     <div class="chips" id="sprChips" role="group" aria-label="選擇牌陣"></div>
     <div id="sprBody"></div>
   </section>
@@ -437,7 +463,7 @@ html.wide .syin>*{break-inside:avoid;margin-bottom:12px}
         <ul>
           <li>三層判斷：與問題相關的某人（自己＝個案本人／他人＝環境裡相關的他人）→ 指自己或他人的形象及人格特質 → 事件狀況</li>
           <li>建議從「事件狀況」開始解，除非問題裡明顯有人</li>
-          <li>人物牌共 18 張（國王、皇后＋16 張宮廷牌）；職業特別時：老師→教宗、神婆→魔法師／女祭司</li>
+          <li>人物牌共 18 張（國王、女皇＋16 張宮廷牌）；職業特別時：老師→教宗、神婆→魔法師／女祭司</li>
           <li>可以先從星座判斷 → 人格特質（外表、特徵、行為模式）、職業</li>
           <li>指人？指事件？用形象跟人格特質去抓出關鍵的人</li>
         </ul>
@@ -774,6 +800,7 @@ html.wide .syin>*{break-inside:avoid;margin-bottom:12px}
   </section>
 
   <section id="sy" hidden></section>
+  <section id="learn" hidden></section>
 
   <div class="bar">
     <label class="search" for="q">
@@ -1598,7 +1625,7 @@ function render(){
   tipsEl.hidden=TAB!=='tips';syEl.hidden=TAB!=='sy';barEl.hidden=st;countEl.hidden=st;
   listEl.hidden=TAB!=='cards';elList.hidden=TAB!=='els';
   chipsEl.querySelectorAll('.chip').forEach(b=>{const s=b.dataset.set;b.hidden=TAB==='els'?!(s==='elg'||(s==='els'&&EGOF[b.dataset.k]===FG)):s!==TAB;b.setAttribute('aria-pressed',s==='elg'?String(b.dataset.k===FG&&!Q):String(b.dataset.k===(s==='cards'?F:FE)))});
-  chipsEl.classList.toggle('elmode',TAB==='els');{const br=document.getElementById('chipbr');if(br)br.hidden=TAB!=='els'}
+  chipsEl.classList.toggle('elmode',TAB==='els');chipsEl.classList.toggle('cardmode',TAB==='cards');{const br=document.getElementById('chipbr');if(br)br.hidden=TAB!=='els'}
   q.placeholder=TAB==='els'?'搜尋元素，如：狗、紅色、十字架、月亮':'搜尋牌名或關鍵字，如：療傷、出軌、建議位置';
   clr.hidden=!Q&&PIN==null;
   const ql=Q.toLowerCase();
@@ -1658,8 +1685,13 @@ function rFace(c){
   return `<div class="face${c.r?' r':''}" title="${rEsc(c.c)}${c.r?'（逆位）':''}"><img src="cards/${rKey(CARDS[i],i)}.jpg" alt="${rEsc(c.c)}${c.r?'（逆位）':''}" loading="lazy" onerror="this.parentNode.textContent=this.alt"></div>`;
 }
 const RDRAFT={};
+/* 心房卡清單：之後放進編號＋名稱（例 "43 便利商店"）與圖檔 */
+const HOUSE_CARDS=["1 糖果屋", "2 木屋", "3 石頭屋", "4 莊園", "5 馬戲團", "6 鬼屋", "7 透天厝", "8 摩天大樓", "9 公寓社區", "10 狗屋", "11 懷舊雜貨店", "12 雪屋", "13 山洞", "14 蒙古包", "15 浪漫小屋", "16 澡堂", "17 廟宇", "18 帳篷", "19 廢墟", "20 海盜船", "21 飛碟屋", "22 燈塔", "23 露營車", "24 城堡", "25 教堂", "26 氣球屋", "27 崖邊屋", "28 醫院", "29 消防隊", "30 墳場", "31 法院", "32 原始部落", "33 蘑菇屋", "34 碉堡", "35 農舍", "36 公家機關", "37 玻璃屋", "38 郵局", "39 溫室", "40 鳥籠", "41 皇宮", "42 咖啡廳", "43 便利商店", "44 火車站", "45 歌劇院", "46 古代遺跡", "47 書店", "48 酒吧", "49 熱炒店", "50 深夜食堂", "51 加油站", "52 運動中心", "53 鐘錶行", "54 資源回收廠", "55 樹洞", "56 美容沙龍", "57 偵探事務所", "58 幼兒園", "59 新聞台", "60 海市蜃樓", "61 證券交易所", "62 當鋪", "63 慈善機構", "64 密室逃脫", "65 占卜命相館", "66 里民中心"];
+const hNum=h=>{const m=/^(\d+)/.exec(h||'');return m&&+m[1]>=1&&+m[1]<=66?+m[1]:null};
+function hFace(h){if(!h)return '';const n=hNum(h);return n?`<div class="face hface" title="心房卡：${rEsc(h)}"><img src="house/${String(n).padStart(2,'0')}.jpg" alt="${rEsc(h)}" loading="lazy" onerror="this.parentNode.textContent=this.alt"></div>`:`<div class="face hface">${rEsc(h)}</div>`}
+function hOpts(v,dr){const used=new Set(dr.cards.map(c=>c.h).filter(Boolean));return '<option value="">— 選心房卡 —</option>'+(v&&!HOUSE_CARDS.includes(v)?`<option selected>${rEsc(v)}</option>`:'')+HOUSE_CARDS.map(x=>used.has(x)&&x!==v?'':`<option${x===v?' selected':''}>${rEsc(x)}</option>`).join('')}
 function rDraft(s){
-  if(!RDRAFT[s.id]){const n=s.pos.length;RDRAFT[s.id]={mind:{c:'',r:false},cards:Array.from({length:n||3},()=>({c:'',r:false,aux:s.perMind?[{c:'',r:false,m:true}]:[]})),ins:[],labels:n?null:['第 1 張','第 2 張','第 3 張'],f:{date:rToday(),place:'',qtype:'',question:'',reaction:'',score:'',reading:'',stuck:'',improve:''}}}
+  if(!RDRAFT[s.id]){const n=s.pos.length;RDRAFT[s.id]={mind:{c:'',r:false},cards:Array.from({length:n||3},()=>({c:'',r:false,aux:s.perMind?[{c:'',r:false,m:true}]:[]})),ins:[],labels:n?null:['第 1 張','第 2 張','第 3 張'],...(lnPref('tarot-lna')?{lena:{cards:[{c:'',to:0,g:0},{c:'',to:0,g:0}],note:''}}:{}),...(lnPref('tarot-lnw')&&!lnPref('tarot-lna')?{lenw:lnwBlank()}:{}),f:{date:rToday(),place:'',qtype:'',question:'',reaction:'',score:'',reading:'',stuck:'',improve:''}}}
   return RDRAFT[s.id];
 }
 const rPos=(s,dr,i)=>s.pos.length?String(s.pos[i]).replace(/<[^>]+>/g,''):(dr.labels[i]||('第 '+(i+1)+' 張'));
@@ -1693,14 +1725,79 @@ function rBoard(id,ratio,w,slots){
   const el=document.getElementById(id);if(!el)return;el.style.aspectRatio=ratio;el.dataset.w=w;el.dataset.r=ratio;
   el.innerHTML=slots.map(s=>`<div class="bslot${s[3]?' x':''}" style="left:${s[1]}%;top:${s[2]}%;width:${w}%" data-n="${parseInt(s[0],10)}" data-l="${s[0]}" data-x="${s[1]}" data-y="${s[2]}"><span>${s[0]}</span></div>`).join('');
 }
+/* 雷諾曼輔助：牌名跟塔羅個案簿相同，關鍵字取自雷諾曼手冊（講義版），圖檔在 len/ */
+const LEN_CARDS=["1 騎士", "2 幸運草", "3 船", "4 房子", "5 樹木", "6 雲朵", "7 蛇", "8 棺材", "9 花束", "10 鐮刀", "11 鞭子", "12 小鳥", "13 小孩", "14 狐狸", "15 熊", "16 星星", "17 鸛鳥", "18 狗", "19 高塔", "20 花園", "21 山", "22 十字路口", "23 老鼠", "24 愛心", "25 戒指", "26 書本", "27 信件", "28 男人", "29 女人", "30 百合", "31 太陽", "32 月亮", "33 鑰匙", "34 魚", "35 船錨", "36 十字架"];
+const LNKW={"1": "消息、移動、訪客", "2": "機會、幸運、投機", "3": "移動、貿易、旅行", "4": "家庭、穩定、房地產", "5": "健康、醫療、成長", "6": "模糊、混亂、暫時", "7": "欺騙、背叛、複雜", "8": "死亡、結束、悲傷", "9": "滿足、禮物、多樣化", "10": "收割、危險、傷害", "11": "爭執、暴力、性", "12": "溝通、焦慮、不安", "13": "小孩、純真、好奇心", "14": "謊言、狡猾、機智聰明", "15": "力量、權力、資源", "16": "指引、希望、實現", "17": "移動、轉變、懷孕", "18": "朋友、忠誠、守護", "19": "權威、孤立、隔離", "20": "社交、聚會、公眾領域", "21": "障礙、阻礙、延宕", "22": "選擇、多重、選項", "23": "損失、竊取、侵蝕", "24": "愛情、開心、喜悅", "25": "婚姻、循環、合約", "26": "書本、知識、秘密", "27": "訊息、文件、書信溝通", "28": "男性、陽剛面、指示牌", "29": "女性、陰柔面、指示牌", "30": "純潔、成熟、年長", "31": "成功、勝利、自信", "32": "名譽、大眾形象、情緒", "33": "開啟、關鍵、解答", "34": "金錢、財富、豐盛", "35": "穩定、穩固、長久", "36": "痛苦、折磨、負擔"};
+const lnKw=n=>LNKW[parseInt(n,10)]||'';
+function lnFace(c){if(!c||!c.c)return '';const n=parseInt(c.c,10);return n>=1&&n<=36?`<div class="face" title="${rEsc(c.c)}"><img src="len/${String(n).padStart(2,'0')}.jpg" alt="${rEsc(c.c)}" decoding="async" onerror="this.parentNode.textContent=this.alt"></div>`:`<div class="face">${rEsc(c.c)}</div>`}
+function lnOpts(v,used){return '<option value="">— 選雷諾曼 —</option>'+LEN_CARDS.map(x=>used&&used.has(x)&&x!==v?'':`<option${x===v?' selected':''}>${rEsc(x)}</option>`).join('')}
+function lnRand(n,ex){const pool=LEN_CARDS.filter(x=>!ex||!ex.has(x));n=Math.min(n,pool.length);const a=new Uint32Array(n);crypto.getRandomValues(a);const out=[];for(let i=0;i<n;i++){const j=i+a[i]%(pool.length-i);[pool[i],pool[j]]=[pool[j],pool[i]];out.push(pool[i])}return out}
+const lnPref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)==='1';localStorage.setItem(k,v?'1':'')}catch(e){}return false};
+function lnGroups(L){const G=new Map();L.forEach((x,i)=>{if(x.g==null)x.g=Math.floor(i/2);if(!G.has(x.g))G.set(x.g,[]);G.get(x.g).push(i)});return G}
+function rLnTaken(dr,g){return new Set(dr.lena?dr.lena.cards.filter(x=>x.g!==g&&x.to>=0).map(x=>x.to):[])}
+function rLnPosOpts(s,dr,g,v){const tk=rLnTaken(dr,g);return dr.cards.map((c,i)=>{const t=rPos(s,dr,i).replace(/[（(：:].*$/,'');return `<option value="${i}"${v===i?' selected':''}${tk.has(i)&&v!==i?' disabled':''}>${i+1} ${rEsc(t.length>14?t.slice(0,14)+'…':t)}${c.c?'（'+rEsc(c.c)+(c.r?'逆':'')+'）':''}${tk.has(i)&&v!==i?'・已補充':''}</option>`}).join('')}
+const lnwN=()=>{let n=3;try{n=+localStorage.getItem('tarot-lnw-n')||3}catch(e){}return [2,3,5].includes(n)?n:3};
+const lnwBlank=()=>({cards:Array.from({length:lnwN()},()=>({c:''}))});
+function rLenaBox(s,dr){
+  const n=dr.cards.length,all=[].concat(dr.lena?dr.lena.cards:[],dr.lenw?dr.lenw.cards:[]),used=new Set(all.map(x=>x.c).filter(Boolean));
+  let h=`<div class="lnabox"><div class="lnatop"><label class="lnaon"><input type="checkbox" class="lnaon"${dr.lena?' checked':''}> 🔮 雷諾曼輔助（補充單一位置）</label><label class="lnaon lnwon"><input type="checkbox" class="lnwon"${dr.lenw?' checked':''}> 雷諾曼補充（整題再問一次）</label></div><p class="hint" style="margin:0">兩種擇一：補充單一位置，或整題用雷諾曼再問一次。</p>${dr._lnAsk?`<p class="msg" style="margin:0;color:#b4513a">${dr._lnAsk==='a'?'勾「補充單一位置」會清掉「整題再問一次」已選的雷諾曼，確定的話再勾一次。':'勾「整題再問一次」會清掉「補充單一位置」已選的雷諾曼，確定的話再勾一次。'}</p>`:''}`;
+  const sel=(x,cls,attr,k,rm)=>`<div class="lnone" ${attr}><select class="${cls}" aria-label="雷諾曼：選牌">${lnOpts(x.c,used)}</select><small>${x.c?rEsc(lnKw(x.c)):'&nbsp;'}${rm?` <button type="button" class="xb" data-act="rm3" aria-label="移除第三張">✕</button>`:''}</small></div>`;
+  if(dr.lena){const L=dr.lena.cards,G=lnGroups(L),free=dr.cards.some((_,i)=>!rLnTaken(dr,-999).has(i));
+    h+=`<p class="hint">先選要補充哪個位置，再選雷諾曼（沒有逆位）。每個位置只補充一次，兩張，需要時可以加到三張。牌面會把它們排在那張牌下面。</p>`+[...G.entries()].map(([g,ix],q)=>`<div class="lngrp" data-lg="${g}"><div class="lnhd"><b class="lnb">雷</b><span>補充</span><select class="lto" aria-label="第 ${q+1} 組補充哪個位置">${rLnPosOpts(s,dr,g,L[ix[0]].to)}</select>${G.size>1?'<button type="button" class="xb" data-act="rmla" aria-label="移除這組雷諾曼">✕</button>':''}</div><div class="lnpair${ix.length>2?' l3':''}">${ix.map((j,k)=>sel(L[j],'ls',`data-la="${j}"`,k,k===2)).join('')}</div>${ix.length<3?'<button type="button" class="lnk" data-act="add3">＋ 第三張</button>':''}</div>`).join('')
+      +(free?'<button type="button" class="lnk" data-act="addla">＋ 再補充一個位置</button>':'<p class="hint">每個位置都補充過了。</p>')}
+  if(dr.lenw){const W=dr.lenw.cards;
+    h+=`<div class="lngrp lnwgrp"><div class="lnhd"><b class="lnb">整</b><span>整題用雷諾曼再問一次，抽</span><span class="lnwn">${[2,3,5].map(k=>`<button type="button" class="mchip" data-act="lwn" data-n="${k}" aria-pressed="${W.length===k}">${k} 張</button>`).join('')}</span></div><p class="hint" style="margin:0">牌面會排在這個牌陣的下方。</p><div class="lnpair lw">${W.map((x,j)=>sel(x,'lws',`data-lw="${j}"`,j,false)).join('')}</div></div>`}
+  if(dr.lena||dr.lenw)h+=`<label class="fl">雷諾曼組合解讀<textarea rows="2" class="lnote" placeholder="例：月亮下面是小鳥＋房子 → 家裡的消息讓人不安">${rEsc((dr.lena&&dr.lena.note)||(dr.lenw&&dr.lenw.note)||'')}</textarea></label>`;
+  return h+'</div>'}
+function rLenaRedraw(s,dr){const b=document.querySelector('#rec .lnabox');if(b)b.outerHTML=rLenaBox(s,dr);rPaint(s)}
+function rRecOf(s,dr){const f=dr.f;return {id:'r'+Date.now()+Math.floor(Math.random()*1e4),date:f.date||rToday(),place:f.place.trim(),spread:s.name,qtype:f.qtype,question:f.question.trim(),mind:{c:dr.mind.c,r:dr.mind.r},cards:dr.cards.map((c,i)=>({p:rPos(s,dr,i),c:c.c,r:c.r,...(c.h?{h:c.h}:{}),aux:(c.aux||[]).filter(x=>x.c).map(x=>x.m?{c:x.c,r:!!x.r,m:true}:{c:x.c,r:!!x.r})})),ins:(dr.ins||[]).filter(x=>x.c).map(x=>{rOrient(s,x);return {c:x.c,r:!!x.r,from:x.from||[],fromR:x.fromR||null,auto:!!x.auto}}),...((()=>{const P=dr.lena?dr.lena.cards.filter(x=>x.c&&x.to>=0&&x.to<dr.cards.length).map(x=>({c:x.c,to:x.to,p:(x.to+1)+'. '+rPos(s,dr,x.to)})):[],W=dr.lenw?dr.lenw.cards.filter(x=>x.c).map(x=>({c:x.c,to:-1,p:'整題再問一次'})):[],nt=((dr.lena&&dr.lena.note)||(dr.lenw&&dr.lenw.note)||'').trim();return P.length||W.length||nt?{lena:{cards:P.concat(W),note:nt}}:{}})()),reaction:f.reaction,score:f.score?+f.score:null,reading:f.reading.trim(),stuck:f.stuck.trim(),improve:f.improve.trim(),feedback:'',created:Date.now()};}
+const RSID=name=>{const x=RSPR.find(y=>y.name===name);return x?x.id:'self'};
+function rCaseText(r){const sid=RSID(r.spread),ct=c=>c&&c.c?c.c+(c.r?'（逆位）':''):'—';
+  const read=[r.reading,r.stuck?'卡住的地方：'+r.stuck:'',r.improve?'下次可以改進：'+r.improve:''].filter(Boolean).join('\n');
+  const J={v:1,date:r.date,place:r.place||'',qtype:r.qtype||'',spread:sid,question:r.question||'',reaction:r.reaction||'',mind:r.mind&&r.mind.c?{c:r.mind.c,r:!!r.mind.r}:null,
+    cards:(r.cards||[]).map(c=>({c:c.c||'',r:!!c.r,...(c.h?{h:c.h}:{}),aux:(c.aux||[]).map(a=>a.m?{c:a.c,r:!!a.r,m:true}:{c:a.c,r:!!a.r})})),labels:sid==='self'?(r.cards||[]).map(c=>c.p||''):[],
+    ins:(r.ins||[]).map(x=>({c:x.c,r:!!x.r,from:x.from||[],fromR:x.fromR||null,auto:!!x.auto})),lena:r.lena&&((r.lena.cards||[]).length||r.lena.note)?{cards:(r.lena.cards||[]).map(x=>({c:x.c,to:x.to})),note:r.lena.note||''}:null,reading:read};
+  const ln=r.lena&&(r.lena.cards||[]).length?'\n雷諾曼：'+r.lena.cards.map(x=>x.c+'（'+(x.to>=0?'補充第 '+(x.to+1)+' 張':'整題再問一次')+'）').join('、'):'';
+  return `【塔羅紀錄】${r.date}｜${r.spread}\n${r.question?'問題：'+r.question+'\n':''}${r.mind&&r.mind.c?'心態牌：'+ct(r.mind)+'\n':''}牌：${(r.cards||[]).map((c,i)=>(i+1)+' '+ct(c)+(c.h?'＋心房卡 '+c.h:'')).join('、')}${ln}\n${read?read+'\n':''}#TR${JSON.stringify(J)}`}
+async function rCopy(t,msg){const say=x=>{if(msg)msg.textContent=x},ok1='已複製！到塔羅個案簿的這次占卜按「📋 貼上塔羅紀錄」，再貼上。';
+  try{await navigator.clipboard.writeText(t);say(ok1);return}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+  if(ok){say(ok1);return}
+  if(msg){msg.innerHTML='這台裝置不讓我自動複製，請長按下面全選、複製：<textarea rows="4" style="width:100%;margin-top:6px" readonly></textarea>';const x=msg.querySelector('textarea');x.value=t;x.focus();x.select()}}
+function aiText(R){const ct=c=>c&&c.c?c.c+(c.r?'（逆位）':''):'（未選）',L=[];
+  L.push(`# ${R.isLen?'雷諾曼':'塔羅'}解讀討論｜${String(R.date||'').replace(/-/g,'/')}｜${R.spread||''}`,'','## 問題',(R.question||'（沒有記問句）')+(R.qtype?`（${R.qtype}）`:''),'','## 牌陣與牌');
+  if(R.mind&&R.mind.c)L.push(`- 心態牌（問問題當下的心態）：${ct(R.mind)}`);
+  (R.cards||[]).forEach((c,i)=>{L.push(`${i+1}. ${R.pos[i]||('第 '+(i+1)+' 張')}：${ct(c)}`);if(c.h)L.push(`   - 心房卡：${c.h}`);(c.aux||[]).filter(a=>a.c).forEach(a=>L.push(`   - ${a.m?'這一疊的心態牌':'輔助牌'}：${ct(a)}`))});
+  (R.ins||[]).filter(x=>x.c).forEach(x=>L.push(`- 插牌：${ct(x)}${x.from&&x.from.length===2?`（從 ${x.from[0]}、${x.from[1]} 推出）`:''}`));
+  const LN=(R.lena&&R.lena.cards||[]).filter(x=>x.c),kw=c=>{const k=typeof lnKw==='function'?lnKw(c):'';return k?`${c}（${k}）`:c};
+  if(LN.length||(R.lena&&R.lena.note)){L.push('','## 雷諾曼（沒有逆位）');const by=new Map();LN.forEach(x=>{const k=x.to>=0?x.to:-1;if(!by.has(k))by.set(k,[]);by.get(k).push(x.c)});
+    by.forEach((a,k)=>L.push(k>=0?`- 補充第 ${k+1} 張「${R.pos[k]||''}」（${ct((R.cards||[])[k])}）：${a.map(kw).join('＋')}`:`- 整題用雷諾曼再問一次：${a.map(kw).join('＋')}`));
+    if(R.lena.note)L.push(`- 我的組合解讀：${R.lena.note}`)}
+  if(R.reading)L.push('','## 我的解讀',R.reading);
+  if(R.react||R.reactNote)L.push('',`## 當下反饋${R.react?'：'+R.react:''}`,R.reactNote||'');
+  if(R.verify||R.verifyNote)L.push('',`## 事後驗證${R.verify?'：'+R.verify:''}`,R.verifyNote||'');
+  L.push('','---','請幫我：',
+   '1. 逐張看牌和它的位置：我的解讀哪裡有牌面圖像或牌義依據、哪裡可能是硬套、有沒有我漏掉的角度。請直接指出，不用只說好。',
+   R.isLen?'2. 看牌與牌之間的關係：核心牌、故事線、鏡射和結束牌怎麼讀，輔助牌補充了什麼。':'2. 看牌與牌之間的關係：心態牌和整體有沒有呼應、輔助牌和插牌補充了什麼、有沒有重複的花色、數字或元素。'
+  );
+  let n=3;if(LN.length)L.push(`${n++}. 雷諾曼：兩兩組合怎麼讀（前一張是主詞，後一張是形容），跟它補充的塔羅是互相印證還是有落差。`);
+  L.push(`${n}. 最後用下面的格式幫我統整：`,'','【解讀統整】','- 核心訊息：','- 各位置重點：','- 給問卜者的建議：','- 我可以加強的解牌技巧：');
+  return L.join('\n')}
+async function aiCopy(t,ok,fail){try{await navigator.clipboard.writeText(t);ok();return}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch(e){}ta.remove();k?ok():fail()}
+function rAiOf(r){return Object.assign({},r,{pos:(r.cards||[]).map(c=>c.p||''),react:r.reaction,reading:[r.reading,r.stuck?'卡住的地方：'+r.stuck:'',r.improve?'下次可以改進：'+r.improve:'',r.feedback?'後續回饋：'+r.feedback:''].filter(Boolean).join('\n')})}
+function rAiMsg(msg,t){const ok=()=>{if(msg)msg.textContent='已複製！貼給 AI 討論，最後會得到【解讀統整】。'},fail=()=>{if(!msg)return;msg.innerHTML='這台裝置不讓我自動複製，請長按下面全選、複製：<textarea rows="5" style="width:100%;margin-top:6px" readonly></textarea>';const x=msg.querySelector('textarea');x.value=t;x.focus();x.select()};aiCopy(t,ok,fail)}
 function rForm(s){
   const dr=rDraft(s),f=dr.f,custom=!s.pos.length;
   let h=`<div class="rec" id="rec"><h4>📝 記錄這次占卜</h4><p class="hint">${s.perMind?'每一疊各抽一張元素牌和一張心態牌，心態牌放在每個位置下面的「這一疊的心態牌」。':s.noMind?'這個牌陣不抽心態牌。':'切牌翻出的那張放在「心態牌」。'}選牌時，上面的牌面會即時照牌陣位置排出來；選過的牌不會再出現在其他位置的選單裡。輔助牌會疊在那張牌的右上角。</p>`;
-  h+=`<div class="pv"><h5>牌面（即時）</h5><div class="pvrow" id="pvside" style="align-self:flex-start"></div>${s.lay?'<div class="rboard" id="bd2"></div>':'<div class="pvrow" id="pvrow"></div>'}</div>`;
+  h+=`<div class="pv"><h5>牌面（即時）</h5><div class="pvrow" id="pvside" style="align-self:flex-start"></div>${s.lay?'<div class="rboard" id="bd2"></div>':'<div class="pvrow" id="pvrow"></div>'}<div class="lnwrow" id="pvlnw" hidden></div></div>`;
   if(!s.noMind)h+=rRow(-1,'心態牌（切牌）',dr.mind,false);
-  dr.cards.forEach((c,i)=>{h+=rRow(i,rPos(s,dr,i),c,custom)+rAuxRows(i,c)});
+  const yh=s.id==='yuan';
+  if(yh)h+=`<p class="hint" style="margin:6px 0">🏠 元辰宮：每個位置再抽一張<b>心房卡</b>，放在塔羅牌旁邊一起參考；上面的牌面會把它放在塔羅牌右下角。</p><div class="btns" style="margin:0 0 6px"><button type="button" class="btn ghost" data-act="hdrawall">🎲 幫還沒抽的位置抽心房卡</button>${dr.cards.some(c=>c.h)?'<button type="button" class="btn ghost" data-act="hclear">清掉全部心房卡</button>':''}</div>`;
+  dr.cards.forEach((c,i)=>{h+=rRow(i,rPos(s,dr,i),c,custom)+(yh?`<div class="rrow rhouse" data-i="${i}"><div class="pl"><b class="hs">房</b><span>心房卡</span></div><select class="hc" aria-label="第 ${i+1} 張旁的心房卡">${hOpts(c.h||'',dr)}</select><button type="button" class="hdraw" data-act="hdraw" data-i="${i}" aria-label="幫第 ${i+1} 個位置抽一張心房卡">🎲 抽</button></div>`:'')+rAuxRows(i,c)});
   if(custom)h+=`<div class="btns"><button type="button" class="btn ghost" data-act="add">＋ 加一張</button>${dr.cards.length>1?'<button type="button" class="btn ghost" data-act="rm">－ 少一張</button>':''}</div>`;
   h+=`<div class="insbox"><h5>插牌</h5><p class="hint">從牌面推出的隱藏訊息，例如有寶劍三和寶劍五，中間的寶劍四就是插牌。</p>${rInsRows(dr)}<div class="rsugg" id="rsugg"></div><button type="button" class="lnk" data-act="addins">＋ 手動加插牌</button></div>`;
+  h+=rLenaBox(s,dr);
   h+=`<div class="fgrid">
    <label>日期<input type="date" data-f="date" value="${rEsc(f.date)}"></label>
    <label>市集／地點<input data-f="place" value="${rEsc(f.place)}"></label>
@@ -1712,46 +1809,71 @@ function rForm(s){
   <label class="fl">我的解讀重點<textarea rows="3" data-f="reading">${rEsc(f.reading)}</textarea></label>
   <label class="fl">卡住的地方<textarea rows="2" data-f="stuck">${rEsc(f.stuck)}</textarea></label>
   <label class="fl">下次可以改進<textarea rows="2" data-f="improve">${rEsc(f.improve)}</textarea></label>
-  <div class="btns"><button type="button" class="btn" data-act="save">儲存這次占卜</button><button type="button" class="btn ghost" data-act="clear">清空重填</button></div><p class="msg" id="recMsg" role="status"></p></div>`;
+  <div class="btns"><button type="button" class="btn" data-act="save">儲存這次占卜</button><button type="button" class="btn ghost" data-act="case">📋 複製到個案簿</button><button type="button" class="btn ghost" data-act="ai">🤖 複製給 AI 討論</button><button type="button" class="btn ghost" data-act="clear">清空重填</button></div><p class="msg" id="recMsg" role="status"></p></div>`;
   return h;
 }
 function rPaint(s){
-  rSyncIns(s);const dr=rDraft(s),m=document.getElementById('mindc');
+  rSyncIns(s);const dr=rDraft(s);if(dr.lena){document.querySelectorAll('#rec .lnabox select.lto').forEach(sel=>{const g=+sel.closest('[data-lg]').dataset.lg,x=dr.lena.cards.find(y=>y.g===g);if(x)sel.innerHTML=rLnPosOpts(s,dr,g,x.to)})}const m=document.getElementById('mindc');
   if(m)m.innerHTML=`心態牌：<b>${dr.mind.c?rEsc(dr.mind.c)+(dr.mind.r?'（逆）':''):'未選'}</b>`;
   document.querySelectorAll('#bd .bslot').forEach(sl=>{const c=dr.cards[+sl.dataset.n-1];sl.innerHTML=`<span>${rEsc(sl.dataset.l)}${c&&c.c?`<small>${rEsc(c.c)}${c.r?'↓':''}</small>`:''}</span>`});
   const bd=document.getElementById('bd2');
   if(bd){bd.querySelectorAll('.baux').forEach(x=>x.remove());const w=+bd.dataset.w,rv=String(bd.dataset.r).split('/').reduce((a,b)=>a/ +b),hh=w*1.4*rv;let mx=0;
-    bd.querySelectorAll('.bslot').forEach(sl=>{const c=dr.cards[+sl.dataset.n-1];sl.innerHTML=c&&c.c?rFace(c):`<span>${rEsc(sl.dataset.l)}</span>`;
+    bd.querySelectorAll('.bslot').forEach(sl=>{const c=dr.cards[+sl.dataset.n-1];sl.innerHTML=(c&&c.c?rFace(c):`<span>${rEsc(sl.dataset.l)}</span>`)+'';
       const ax=(c&&c.aux||[]).filter(a=>a.c&&!a.m),mm=(c&&c.aux||[]).find(a=>a.m&&a.c);mx=Math.max(mx,ax.length);const x=+sl.dataset.x,y=+sl.dataset.y;
-      if(mm){const d=document.createElement('div');d.className='baux bmind';d.style.cssText=`left:${x-w*0.42}%;top:${y+hh*0.28}%;width:${w*0.62}%`;d.innerHTML=rFace(mm);bd.appendChild(d)}
+      if(c&&c.h){const d=document.createElement('div');d.className='baux bhouse';d.style.cssText=`left:${x+w*0.66}%;top:${y+hh*0.2}%;width:${w*0.66}%`;d.innerHTML=hFace(c.h);bd.appendChild(d)}
+      if(mm){const d=document.createElement('div');d.className='baux bmind';const mw=w*0.6,mh=mw*1.4*rv;d.style.cssText=`left:${x-w/2-mw/2-1}%;top:${y-hh/2+mh/2-hh*0.08}%;width:${mw}%`;d.innerHTML=rFace(mm);bd.appendChild(d)}
       ax.forEach((a,j)=>{const d=document.createElement('div');d.className='baux';d.style.cssText=`left:${x+w*(0.32+j*0.16)}%;top:${y-hh*(0.3+j*0.12)}%;width:${w*0.8}%`;d.innerHTML=rFace(a);bd.appendChild(d)})});
+    let lb=0;const LN=dr.lena?dr.lena.cards.filter(x=>x.c&&x.to>=0&&x.to<dr.cards.length):[];
+    bd.querySelectorAll('.bslot').forEach(sl=>{const i=+sl.dataset.n-1,a=LN.filter(x=>x.to===i),n=a.length;if(!n)return;const x=+sl.dataset.x,y=+sl.dataset.y,lw=w*(n>2?0.42:0.62),lh=lw*1.4*rv,top=y+hh/2+lh/2+1.5;lb=Math.max(lb,top+lh/2);
+      a.forEach((c,j)=>{const d=document.createElement('div');d.className='baux blena';d.style.cssText=`left:${x+(j-(n-1)/2)*lw*1.08}%;top:${top}%;width:${lw}%`;d.innerHTML=lnFace(c);bd.appendChild(d)})});
+    bd.style.marginBottom=lb>100?((lb-100)/rv+1).toFixed(1)+'%':'';
     bd.style.marginTop=mx?Math.round(w*(0.45+0.2*mx))+'%':''}
   const side=document.getElementById('pvside');
   if(side)side.innerHTML=(s.noMind?'':`<div><div class="pc" id="pvm">${rFace(dr.mind)||'心'}</div><span class="pvl">心態牌</span></div>`)+(dr.ins||[]).filter(x=>x.c).map(x=>`<div><div class="pc">${rFace(x)}</div><span class="pvl in">插牌</span></div>`).join('');
-  const pr=document.getElementById('pvrow');if(pr)pr.innerHTML=dr.cards.map((c,i)=>`<div><div class="pcw"><div class="pc">${c.c?rFace(c):i+1}</div>${(c.aux||[]).filter(a=>a.c).map((a,j)=>`<div class="pc pax" style="left:${40+j*14}%;top:${-16-j*10}%">${rFace(a)}</div>`).join('')}</div><span class="pvl">${rEsc(rPos(s,dr,i))}</span></div>`).join('');
+  const lw=document.getElementById('pvlnw');if(lw){const W=dr.lenw?dr.lenw.cards:[];lw.hidden=!W.length;lw.innerHTML=W.length?`<span class="pvl ln" style="align-self:center">🔮 雷諾曼補充</span>`+W.map((x,j)=>`<div><div class="pc">${x.c?lnFace(x):j+1}</div></div>`).join(''):''}
+  const pr=document.getElementById('pvrow');if(pr)pr.innerHTML=dr.cards.map((c,i)=>`<div><div class="pcw"><div class="pc">${c.c?rFace(c):i+1}</div>${(c.aux||[]).filter(a=>a.c).map((a,j)=>`<div class="pc pax" style="left:${40+j*14}%;top:${-16-j*10}%">${rFace(a)}</div>`).join('')}</div>${dr.lena&&dr.lena.cards.some(x=>x.c&&x.to===i)?`<div class="pvln">${dr.lena.cards.filter(x=>x.c&&x.to===i).map(x=>`<div class="pc">${lnFace(x)}</div>`).join('')}</div>`:''}<span class="pvl">${rEsc(rPos(s,dr,i))}</span></div>`).join('');
 }
 function rBind(s){
   const box=document.getElementById('rec');if(!box)return;const dr=rDraft(s);
   const cellOf=el=>rCellOf(dr,el.closest('.rrow'));
   box.addEventListener('change',e=>{const t=e.target;
+    if((t.classList.contains('lnaon')&&dr.lenw||t.classList.contains('lnwon')&&dr.lena)&&t.checked){const A=t.classList.contains('lnaon'),o=A?dr.lenw:dr.lena,k=A?'a':'w';
+      if(o.cards.some(x=>x.c)&&dr._lnAsk!==k){t.checked=false;dr._lnAsk=k;rLenaRedraw(s,dr);return}
+      delete dr._lnAsk;dr._keepNote=o.note||'';if(A){delete dr.lenw;delete dr._lenwOff;lnPref('tarot-lnw',false)}else{delete dr.lena;delete dr._lenaOff;lnPref('tarot-lna',false)}}
+    if(t.classList.contains('lnaon')||t.classList.contains('lnwon'))delete dr._lnAsk;
+    if(t.classList.contains('lnaon')){const note=(dr.lena&&dr.lena.note)||(dr.lenw&&dr.lenw.note)||dr._keepNote||'';delete dr._keepNote;if(t.checked){dr.lena=dr._lenaOff||{cards:[{c:'',to:0,g:0},{c:'',to:0,g:0}]};dr.lena.note=note}else{dr._lenaOff=dr.lena;delete dr.lena}if(dr.lenw)dr.lenw.note=note;lnPref('tarot-lna',t.checked);rLenaRedraw(s,dr);return}
+    if(t.classList.contains('lnwon')){const note=(dr.lena&&dr.lena.note)||(dr.lenw&&dr.lenw.note)||dr._keepNote||'';delete dr._keepNote;if(t.checked){dr.lenw=dr._lenwOff||lnwBlank();dr.lenw.note=note}else{dr._lenwOff=dr.lenw;delete dr.lenw}if(dr.lena)dr.lena.note=note;lnPref('tarot-lnw',t.checked);rLenaRedraw(s,dr);return}
+    if(t.classList.contains('lws')&&dr.lenw){const x=dr.lenw.cards[+t.closest('[data-lw]').dataset.lw];if(x){x.c=t.value;rLenaRedraw(s,dr)}return}
+    if(t.classList.contains('ls')&&dr.lena){const x=dr.lena.cards[+t.closest('[data-la]').dataset.la];if(x){x.c=t.value;rLenaRedraw(s,dr)}return}
+    if(t.classList.contains('lto')&&dr.lena){const g=+t.closest('[data-lg]').dataset.lg;dr.lena.cards.forEach(x=>{if(x.g===g)x.to=+t.value});rPaint(s);return}
+    if(t.classList.contains('hc')){const c=dr.cards[+t.closest('.rrow').dataset.i];if(c){c.h=t.value;rPaint(s);box.querySelectorAll('select.hc').forEach(x=>{const cc=dr.cards[+x.closest('.rrow').dataset.i];x.innerHTML=hOpts(cc.h||'',dr)})}return}
     if(t.classList.contains('cs')){const c=cellOf(t);c.c=t.value;if(t.closest('.rins')){c.from=[];c.fromR=null;if(c.auto){c.auto=false;rDrawSpr();return}}rPaint(s);rRefreshOpts(s)}
     else if(t.classList.contains('rc')){cellOf(t).r=t.checked;rPaint(s);rDrawSugg(s)}
     else if(t.dataset.f)dr.f[t.dataset.f]=t.value});
-  box.addEventListener('input',e=>{const t=e.target;if(t.dataset.f)dr.f[t.dataset.f]=t.value;else if(t.classList.contains('lb')){dr.labels[+t.closest('.rrow').dataset.i]=t.value;rPaint(s)}});
+  box.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('lnote')){if(dr.lena)dr.lena.note=t.value;if(dr.lenw)dr.lenw.note=t.value;return}if(t.dataset.f)dr.f[t.dataset.f]=t.value;else if(t.classList.contains('lb')){dr.labels[+t.closest('.rrow').dataset.i]=t.value;rPaint(s)}});
   box.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
     if(a==='add'){dr.cards.push({c:'',r:false,aux:[]});dr.labels.push('第 '+dr.cards.length+' 張');rDrawSpr()}
     else if(a==='rm'){dr.cards.pop();dr.labels.pop();rDrawSpr()}
     else if(a==='addaux'){const c=dr.cards[+b.dataset.i];(c.aux=c.aux||[]).push({c:'',r:false});rDrawSpr()}
     else if(a==='rmaux'){const r=b.closest('.rrow');dr.cards[+r.dataset.i].aux.splice(+r.dataset.a,1);rDrawSpr()}
+    else if(a==='lwn'&&dr.lenw){const k=+b.dataset.n,W=dr.lenw.cards;try{localStorage.setItem('tarot-lnw-n',String(k))}catch(err){}while(W.length<k)W.push({c:''});W.length=k;rLenaRedraw(s,dr)}
+    else if(a==='addla'&&dr.lena){const L=dr.lena.cards;lnGroups(L);const taken=new Set(L.map(x=>x.to)),to=dr.cards.findIndex((_,i)=>!taken.has(i)),g=Math.max(-1,...L.map(x=>x.g))+1;L.push({c:'',to,g},{c:'',to,g});rLenaRedraw(s,dr)}
+    else if(a==='add3'&&dr.lena){const L=dr.lena.cards,g=+b.closest('[data-lg]').dataset.lg,ix=lnGroups(L).get(g);if(ix&&ix.length<3){const last=ix[ix.length-1];L.splice(last+1,0,{c:'',to:L[last].to,g})}rLenaRedraw(s,dr)}
+    else if(a==='rm3'&&dr.lena){dr.lena.cards.splice(+b.closest('[data-la]').dataset.la,1);rLenaRedraw(s,dr)}
+    else if(a==='rmla'&&dr.lena){const g=+b.closest('[data-lg]').dataset.lg;dr.lena.cards=dr.lena.cards.filter(x=>x.g!==g);rLenaRedraw(s,dr)}
+    else if(a==='hdraw'||a==='hdrawall'||a==='hclear'){const pick=()=>{const u=new Set(dr.cards.map(c=>c.h).filter(Boolean)),pool=HOUSE_CARDS.filter(x=>!u.has(x));if(!pool.length)return '';const r=new Uint32Array(1);crypto.getRandomValues(r);return pool[r[0]%pool.length]};
+      if(a==='hdraw'){const c=dr.cards[+b.dataset.i];if(c)c.h=pick()}else if(a==='hdrawall')dr.cards.forEach(c=>{if(!c.h)c.h=pick()});else dr.cards.forEach(c=>delete c.h);const y=window.scrollY;rDrawSpr();window.scrollTo(0,y)}
     else if(a==='addins'){dr.ins.push({c:'',r:false,from:[],auto:false});rDrawSpr()}
     else if(a==='rmins'){dr.ins.splice(+b.closest('.rrow').dataset.n,1);rDrawSpr()}
     else if(a==='sugg'){const g=rSuggest(s)[+b.dataset.k];if(g){dr.ins.push(g);rDrawSpr()}}
     else if(a==='clear'){delete RDRAFT[s.id];rDrawSpr()}
+    else if(a==='ai'){const msg=document.getElementById('recMsg');if(!dr.mind.c&&!dr.cards.some(c=>c.c)){msg.textContent='先選牌再複製喔。';return}rAiMsg(msg,aiText(rAiOf(rRecOf(s,dr))))}
+    else if(a==='case'){const msg=document.getElementById('recMsg');if(!dr.mind.c&&!dr.cards.some(c=>c.c)){msg.textContent='先選牌再複製喔。';return}rCopy(rCaseText(rRecOf(s,dr)),msg)}
     else if(a==='save'){const msg=document.getElementById('recMsg');
       if(!dr.mind.c&&!dr.cards.some(c=>c.c)){msg.textContent='至少選一張牌再儲存喔。';return}
       if(!RSTORE){msg.textContent='紀錄功能還在準備中，請等幾秒再按一次。';return}
-      const f=dr.f;
-      const rec={id:'r'+Date.now()+Math.floor(Math.random()*1e4),date:f.date||rToday(),place:f.place.trim(),spread:s.name,qtype:f.qtype,question:f.question.trim(),mind:{c:dr.mind.c,r:dr.mind.r},cards:dr.cards.map((c,i)=>({p:rPos(s,dr,i),c:c.c,r:c.r,aux:(c.aux||[]).filter(x=>x.c).map(x=>x.m?{c:x.c,r:!!x.r,m:true}:{c:x.c,r:!!x.r})})),ins:(dr.ins||[]).filter(x=>x.c).map(x=>{rOrient(s,x);return {c:x.c,r:!!x.r,from:x.from||[],fromR:x.fromR||null,auto:!!x.auto}}),reaction:f.reaction,score:f.score?+f.score:null,reading:f.reading.trim(),stuck:f.stuck.trim(),improve:f.improve.trim(),feedback:'',created:Date.now()};
+      const rec=rRecOf(s,dr);
+
       b.disabled=true;msg.textContent='儲存中…';
       try{await RSTORE.save(rec);delete RDRAFT[s.id];rDrawSpr();const m2=document.getElementById('recMsg');if(m2)m2.textContent='已儲存！到「復盤」分頁就看得到這筆紀錄。'}
       catch(err){b.disabled=false;msg.textContent='儲存失敗：'+((err&&(err.code||err.message))||'請再試一次')}}
@@ -1768,7 +1890,7 @@ function rDrawSpr(){
   else h+='<p class="rnote">自己決定張數和每個牌位的名稱，適合自創牌陣或課程以外的牌陣。</p>';
   if(s.use)h+=`<p class="rnote"><b>使用時機</b>：${rEsc(s.use)}</p>`;if(s.ex)h+=`<p class="rnote"><b>${s.id==='tree'?'可以留意的組合':'問題範例'}</b>：${rEsc(s.ex)}</p>`;
   h+=rForm(s);
-  h+=`<div class="golink"><a class="btn" href="case.html#rec-${s.id}">📝 用這個牌陣到個案簿記錄</a><p class="hint">也可以到「塔羅個案簿」記錄：會幫你選好這個牌陣，再選記錄給我自己、快速占卜或客人（個案簿有客人資料、大眾占卜和復盤統計）。</p></div></div>`;
+  h+=`<div class="golink"><a class="btn" href="https://claude.ai/artifact/EkbiF8ZUdi9XgjKmtcH1Mm#rec-${s.id}" target="_blank" rel="noopener">📝 用這個牌陣到個案簿記錄</a><p class="hint">也可以到「塔羅個案簿」記錄：會幫你選好這個牌陣，再選記錄給我自己、快速占卜或客人（個案簿有客人資料、大眾占卜和復盤統計）。已經在這裡選好牌的話，按上面的「📋 複製到個案簿」，再到個案簿按「📋 貼上塔羅紀錄」就不用重選。</p></div></div>`;
   document.getElementById('sprBody').innerHTML=h;
   if(s.lay)rBoard('bd2',s.lay[0],s.lay[1],s.lay[2]);
   rPaint(s);rBind(s);rDrawSugg(s);
@@ -1803,14 +1925,14 @@ function rLocal(){
 })();
 
 function rRecCard(r){
-  const cs=[r.mind&&r.mind.c?`<li><b>心態牌</b>：${rEsc(r.mind.c)}${r.mind.r?'（逆位）':''}</li>`:''].concat((r.cards||[]).map((c,i)=>`<li><b>${i+1}. ${rEsc(c.p)}</b>：${c.c?rEsc(c.c)+(c.r?'（逆位）':''):'—'}${(c.aux||[]).length?`<br><span class="axl">${c.aux.map(a=>(a.m?'心態：':'輔助：')+rEsc(a.c)+(a.r?'（逆位）':'')).join('、')}</span>`:''}</li>`)).concat((r.ins||[]).map(x=>`<li><b>插牌</b>：${rEsc(x.c)}${x.r?'（逆位）':''}${x.from&&x.from.length===2?`（${rEsc(x.from[0])}${x.fromR?(x.fromR[0]?' 逆':' 正'):''}、${rEsc(x.from[1])}${x.fromR?(x.fromR[1]?' 逆':' 正'):''}之間）`:''}</li>`)).join('');
+  const cs=[r.mind&&r.mind.c?`<li><b>心態牌</b>：${rEsc(r.mind.c)}${r.mind.r?'（逆位）':''}</li>`:''].concat((r.cards||[]).map((c,i)=>`<li><b>${i+1}. ${rEsc(c.p)}</b>：${c.c?rEsc(c.c)+(c.r?'（逆位）':''):'—'}${c.h?`<br><span class="axl">🏠 心房卡：${rEsc(c.h)}</span>`:''}${(c.aux||[]).length?`<br><span class="axl">${c.aux.map(a=>(a.m?'心態：':'輔助：')+rEsc(a.c)+(a.r?'（逆位）':'')).join('、')}</span>`:''}</li>`)).concat(r.lena&&((r.lena.cards||[]).length||r.lena.note)?[`<li><b>🔮 雷諾曼</b>：${(r.lena.cards||[]).map(x=>rEsc(x.c)).join('＋')||'—'}${(r.lena.cards||[]).length?`<br><span class="axl">${r.lena.cards.map(x=>rEsc(x.c)+'（'+rEsc(lnKw(x.c))+'）→ 補充 '+rEsc(x.p||'整個牌陣')).join('<br>')}</span>`:''}${r.lena.note?`<br><span class="axl">組合解讀：${rEsc(r.lena.note)}</span>`:''}</li>`]:[]).concat((r.ins||[]).map(x=>`<li><b>插牌</b>：${rEsc(x.c)}${x.r?'（逆位）':''}${x.from&&x.from.length===2?`（${rEsc(x.from[0])}${x.fromR?(x.fromR[0]?' 逆':' 正'):''}、${rEsc(x.from[1])}${x.fromR?(x.fromR[1]?' 逆':' 正'):''}之間）`:''}</li>`)).join('');
   const line=(k,v)=>v?`<p><b>${k}：</b>${rEsc(v)}</p>`:'';
-  const imgs=[r.mind].concat(...(r.cards||[]).map(c=>[c].concat(c.aux||[])),r.ins||[]).filter(c=>c&&c.c).map(c=>`<div class="pc">${rFace(c)}</div>`).join('');
-  return `<details class="card" data-id="${rEsc(r.id)}" style="--sc:var(--line)"><summary><span class="badge" title="自評">${r.score||'–'}</span><span class="ttl"><b>${rEsc(r.date)}｜${rEsc(r.spread)}</b><span class="kw">${rEsc([r.qtype,r.place,r.reaction].filter(Boolean).join('・'))}</span></span></summary><div class="cb">${line('問題',r.question)}<div class="rcimgs">${imgs}</div><ul>${cs}</ul>${line('我的解讀重點',r.reading)}${line('卡住的地方',r.stuck)}${line('下次可以改進',r.improve)}<label class="fl">後續回饋（準不準、客人後來怎麼說）<textarea rows="2" class="fb">${rEsc(r.feedback)}</textarea></label><div class="btns"><button type="button" class="btn ghost" data-act="fb">儲存回饋</button><button type="button" class="btn ghost" data-act="del">刪除這筆</button></div></div></details>`;
+  const imgs=[r.mind].concat(...(r.cards||[]).map(c=>[c].concat(c.aux||[])),r.ins||[]).filter(c=>c&&c.c).map(c=>`<div class="pc">${rFace(c)}</div>`).join('')+(r.cards||[]).filter(c=>c.h).map(c=>`<div class="pc">${hFace(c.h)}</div>`).join('')+((r.lena&&r.lena.cards)||[]).map(x=>`<div class="pc">${lnFace(x)}</div>`).join('');
+  return `<details class="card" data-id="${rEsc(r.id)}" style="--sc:var(--line)"><summary><span class="badge" title="自評">${r.score||'–'}</span><span class="ttl"><b>${rEsc(r.date)}｜${rEsc(r.spread)}</b><span class="kw">${rEsc([r.qtype,r.place,r.reaction].filter(Boolean).join('・'))}</span></span></summary><div class="cb">${line('問題',r.question)}<div class="rcimgs">${imgs}</div><ul>${cs}</ul>${line('我的解讀重點',r.reading)}${line('卡住的地方',r.stuck)}${line('下次可以改進',r.improve)}<label class="fl">後續回饋（準不準、客人後來怎麼說）<textarea rows="2" class="fb">${rEsc(r.feedback)}</textarea></label><div class="btns"><button type="button" class="btn ghost" data-act="fb">儲存回饋</button><button type="button" class="btn ghost" data-act="case">📋 複製到個案簿</button><button type="button" class="btn ghost" data-act="ai">🤖 複製給 AI 討論</button><button type="button" class="btn ghost" data-act="del">刪除這筆</button></div></div></details>`;
 }
 function rDrawReview(){
   const el=document.getElementById('rvBody');if(!el)return;
-  const GO=`<div class="panel golink"><p>📌 這裡是在手冊「牌陣」分頁存的紀錄。客人資料、大眾占卜和依問題類型的復盤統計在「塔羅個案簿」。</p><a class="btn" href="case.html">打開塔羅個案簿</a></div>`;
+  const GO=`<div class="panel golink"><p>📌 這裡是在手冊「牌陣」分頁存的紀錄。客人資料、大眾占卜和依問題類型的復盤統計在「塔羅個案簿」。</p><a class="btn" href="https://claude.ai/artifact/EkbiF8ZUdi9XgjKmtcH1Mm" target="_blank" rel="noopener">打開塔羅個案簿</a></div>`;
   const R=[...RRECS].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
   if(!R.length){el.innerHTML=GO+'<div class="panel"><p>還沒有紀錄。到「牌陣」分頁點一個牌陣，選好抽到的牌、填好心得後，按「儲存這次占卜」。</p></div>';return}
   const avg=a=>{const v=a.filter(r=>typeof r.score==='number');return v.length?(v.reduce((x,r)=>x+r.score,0)/v.length).toFixed(1):'—'};
@@ -1836,6 +1958,8 @@ function rDrawReview(){
 }
 document.getElementById('rvBody').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||!RSTORE)return;const d=b.closest('details[data-id]');if(!d)return;const id=d.dataset.id;
   if(b.dataset.act==='del'){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='確定刪除？再按一次';return}b.disabled=true;try{await RSTORE.del(id)}catch(err){b.disabled=false;b.textContent='刪除失敗，再試一次'}}
+  else if(b.dataset.act==='ai'){const r=RRECS.find(x=>x.id===id);let m=d.querySelector('.cmsg');if(!m){m=document.createElement('p');m.className='msg cmsg';b.parentNode.after(m)}if(r)rAiMsg(m,aiText(rAiOf(r)))}
+  else if(b.dataset.act==='case'){const r=RRECS.find(x=>x.id===id);let m=d.querySelector('.cmsg');if(!m){m=document.createElement('p');m.className='msg cmsg';b.parentNode.after(m)}if(r)rCopy(rCaseText(r),m)}
   else if(b.dataset.act==='fb'){const v=d.querySelector('.fb').value.trim();b.disabled=true;b.textContent='儲存中…';try{await RSTORE.upd(id,{feedback:v});b.textContent='已儲存'}catch(err){b.textContent='儲存失敗，再試一次'}b.disabled=false}
 });
 
@@ -1849,7 +1973,7 @@ var DSENSE={}; // 個人牌義：牌名 → [{date,pos,text}]
 let DTAB=null,DRESTOPEN=false;
 let DSTORE=null,DMAP={},DSEL=rToday(),DMONTH=rToday().slice(0,7),DDRAFT=null,DDIRTY=false,DMORN=null,DSAVING=false,DPEND=false,DTIMER=null;
 const dId=d=>'d'+String(d).replace(/-/g,'');
-const DTXT=['morning','act','me','feel','echo','hit','fread','freflect','fhit','ev_diary','ev_fort','ev_mind','ev_adv','story','ev1','ev2','ev3','sum1','sum2','sum3','sum4','rel1','rel2','rel3','rel4','best','forced','ask','gpt'];
+const DTXT=['morning','act','me','feel','echo','hit','fread','freflect','fhit','ev_diary','ev_fort','ev_mind','ev_adv','story','ev1','ev2','ev3','sum1','sum2','sum3','sum4','rel1','rel2','rel3','rel4','best','forced','ask','gpt','deep'];
 function dBlank(date){const d={date,diary:{c:'',r:false},fortune:DFP.map(p=>({p,c:'',r:false})),plain:false};
   DTXT.forEach(k=>d[k]='');DK.forEach(([k])=>{d['in_'+k]='';d['m_'+k]='';d['e_'+k]='';d['b_'+k]='';d['u_'+k]='';d['pm_'+k]=''});return d}
 function dNorm(e){
@@ -1861,9 +1985,23 @@ function dNorm(e){
   if(!Array.isArray(d.fortune)||!d.fortune.length)d.fortune=dBlank(e.date).fortune;
   delete d.c;delete d.r;delete d.cards;return d;
 }
-const dHas=e=>e&&((e.diary&&e.diary.c)||(e.fortune||[]).some(c=>c.c));
+const dHas=e=>e&&((e.diary&&e.diary.c)||(e.fortune||[]).some(c=>c.c)||(e.lena&&(e.lena.cards||[]).some(c=>c.c)));
+const DLTO=[['','整天'],['diary','日記牌'],['fort','運勢'],['adv','建議'],['mind','心態']];
+const dLnN=()=>{let n=2;try{n=+localStorage.getItem('tarot-lna-dn')||2}catch(e){}return n===3?3:2};
+const dLnBlank=()=>({cards:Array.from({length:dLnN()},()=>({c:'',to:''}))});
+function dFresh(date){const d=dBlank(date);if(lnPref('tarot-lna-d'))d.lena=dLnBlank();return d}
+const dLnTag=d=>d.lena&&d.lena.cards.some(x=>x.c)?d.lena.cards.filter(x=>x.c).map(x=>rEsc(x.c)).join('＋'):'未選';
+function dLenaAm(d){
+  let h=`<div class="panel"><h3>🔮 早上・雷諾曼輔助</h3><label class="lnaon"><input type="checkbox" id="dlnon"${d.lena?' checked':''}> 啟動雷諾曼輔助</label>`;
+  if(d.lena){const L=d.lena.cards,used=new Set(L.map(x=>x.c).filter(Boolean));
+    h+=`<div class="mchips" role="group" aria-label="雷諾曼張數"><span class="hint" style="align-self:center">抽幾張：</span>${[2,3].map(n=>`<button type="button" class="mchip" data-dln="${n}" aria-pressed="${L.length===n}">${n===2?'兩張':'三張'}</button>`).join('')}</div><p class="hint">會記住你選的張數，之後每天照這個張數。雷諾曼沒有逆位；可以選它補充哪一張塔羅，不選就是補充整天。</p>`
+    +L.map((x,j)=>`<div class="rrow rlena" data-li="${j}"><div class="pl"><b class="ln">雷</b><span>雷諾曼 ${j+1}${x.c?`<small>${rEsc(lnKw(x.c))}</small>`:''}</span></div><select class="dls" aria-label="雷諾曼 ${j+1}：選牌">${lnOpts(x.c,used)}</select><select class="dlto" aria-label="雷諾曼 ${j+1} 補充哪一張">${DLTO.map(([v,l])=>`<option value="${v}"${(x.to||'')===v?' selected':''}>補充：${l}</option>`).join('')}</select></div>`).join('')
+    +`<div class="btns"><button type="button" class="btn ghost" id="dlrand">🔮 幫我抽</button></div>`
+    +`<div class="pv"><div class="pvrow">${L.map((x,j)=>`<div><div class="pc">${x.c?lnFace(x):'雷'}</div><span class="pvl ln">${rEsc((DLTO.find(o=>o[0]===(x.to||''))||DLTO[0])[1])}</span></div>`).join('')}</div></div>`
+    +dIn('in_lena','我認為這組雷諾曼的意思（早上先寫，幾個關鍵字也可以）')}
+  return h+'</div>'}
 const dCardOf=(d,k)=>k==='diary'?d.diary:(d.fortune.find(c=>c.p===({fort:'今日運勢',mind:'心態',adv:'建議'})[k])||null);
-function dLoad(date){if(DTIMER||DDIRTY)dFlush();DMORN=null;DTAB=null;DSEL=date;DMONTH=date.slice(0,7);const e=DMAP[date];DDRAFT=e?dNorm(e):dBlank(date);DDIRTY=false;dDrawEd();dDrawRest()}
+function dLoad(date){if(DTIMER||DDIRTY)dFlush();DMORN=null;DTAB=null;DSEL=date;DMONTH=date.slice(0,7);const e=DMAP[date];DDRAFT=e?dNorm(e):dFresh(date);DDIRTY=false;dDrawEd();dDrawRest()}
 function dFUsed(){return new Set(((DDRAFT&&DDRAFT.fortune)||[]).map(x=>x.c).filter(Boolean))}
 function dFRefresh(){const u=dFUsed();document.querySelectorAll('[data-fi]').forEach(r=>{const c=DDRAFT.fortune[+r.dataset.fi],sel=r.querySelector('select.fcs');if(!c||!sel)return;sel.innerHTML=rCardOpts(c.c,u);sel.value=c.c||''})}
 function dRowF(i,c){
@@ -1887,8 +2025,8 @@ function dDefTab(d){const saved=!!DMAP[d.date],full=d.diary.c&&d.fortune.slice(0
 function dMorningSummary(d){
   const rows=[['日記牌',d.diary,'in_diary']].concat(d.fortune.map(c=>[c.p,c,DINK[c.p]]));
   return `<div class="panel"><div class="dmh2"><h3>🌙☀️ 早上的牌</h3><button type="button" class="btn ghost" data-dtab="am">編輯早上</button></div>
-  <div class="pvrow">${rows.map(([p,c])=>`<div><div class="pc">${c&&c.c?rFace(c):'?'}</div><span class="pvl">${rEsc(p)}</span></div>`).join('')}</div>
-  ${rows.some(([,,k])=>k&&d[k])?`<ul class="dmeans">${rows.filter(([,,k])=>k&&d[k]).map(([p,c,k])=>`<li><b>${rEsc(p)}・${dCardTag(c)}</b>：${rEsc(d[k])}</li>`).join('')}</ul>`:''}</div>`;
+  <div class="pvrow">${rows.map(([p,c])=>`<div><div class="pc">${c&&c.c?rFace(c):'?'}</div><span class="pvl">${rEsc(p)}</span></div>`).join('')}${d.lena?d.lena.cards.filter(x=>x.c).map(x=>`<div><div class="pc">${lnFace(x)}</div><span class="pvl ln">雷諾曼</span></div>`).join(''):''}</div>
+  ${rows.some(([,,k])=>k&&d[k])||(d.lena&&d.in_lena)?`<ul class="dmeans">${rows.filter(([,,k])=>k&&d[k]).map(([p,c,k])=>`<li><b>${rEsc(p)}・${dCardTag(c)}</b>：${rEsc(d[k])}</li>`).join('')}${d.lena&&d.in_lena?`<li><b>雷諾曼・${dLnTag(d)}</b>：${rEsc(d.in_lena)}</li>`:''}</ul>`:''}</div>`;
 }
 function dSaveBar(){return `<div class="panel dsavebar"><div class="btns"><button type="button" class="btn" id="dsave">💾 儲存</button>${DMAP[DDRAFT.date]?'<button type="button" class="btn ghost" id="ddel">刪除這天</button>':''}</div><p class="msg dsv" role="status"></p></div>`}
 function dEditor(){
@@ -1897,6 +2035,7 @@ function dEditor(){
   const old=DQ.filter(([k])=>d[k]).map(([k,q])=>dTa(k,q)).join('')+(d.morning?dTa('morning','第一眼的直覺（舊欄位）'):'')+(d.fread?dTa('fread','今天的運勢、建議、心態在說什麼？（舊欄位）'):'')+(d.freflect?dTa('freflect','今天實際過得怎樣？（舊欄位）'):'')+(d.story?dTa('story','整合成今天的故事（舊欄位）'):'')
     +(d.sum1||d.sum2||d.sum3||d.sum4?dIn('sum1','今天發生了（舊欄位）')+dIn('sum2','事情的發展是（舊欄位）')+dIn('sum3','當時我的感受是（舊欄位）')+dIn('sum4','我可以採取的方向是（舊欄位）'):'')
     +(d.hit||d.fhit?`<p class="hint">舊的分數：日記牌呼應 ${rEsc(d.hit||'－')}／5、運勢準確度 ${rEsc(d.fhit||'－')}／5</p>`:'');
+  const oldDeep=DK.map(([k,name])=>(d['b_'+k]||d['u_'+k]||d['pm_'+k])?`<p class="dgrp">${name}・${dCardTag(dCardOf(d,k))}</p>${d['b_'+k]?dIn('b_'+k,'圖像或牌義依據（舊欄位）'):''}${d['u_'+k]?dIn('u_'+k,'不吻合／尚未確認（舊欄位）'):''}${d['pm_'+k]?dIn('pm_'+k,'個人牌義（舊欄位）'):''}`:'').join('')+(d.best?dIn('best','哪個聯想最有圖像依據？（舊欄位）'):'')+(d.forced?dIn('forced','哪個聯想可能是硬套？（舊欄位）'):'')+(d.ask?dIn('ask','還想釐清的問題（舊欄位）'):'');
   const cardQ=([k,name,q])=>{const c=dCardOf(d,k);return `<div class="dq"><div class="pc qmini">${c&&c.c?rFace(c):''}</div><div class="dqf"><span class="fl">${name}・${dCardTag(c)}：${q}</span>
     <div class="mchips evc" data-evk="${k}" role="group" aria-label="${name}對上哪件事">${dEvChips(k)}</div>
     <div class="mchips" role="group" aria-label="${name}吻合程度">${DMATCH.map(m=>`<button type="button" class="mchip" data-m="${k}" data-v="${m}" aria-pressed="${d['m_'+k]===m}">${m}</button>`).join('')}</div>
@@ -1922,6 +2061,7 @@ function dEditor(){
   <p class="dgrp">我認為這張牌的意思（早上先寫，幾個關鍵字也可以）</p>
   ${dIn('in_fort','運勢')}${dIn('in_adv','建議')}${dIn('in_mind','心態')}
   </div>
+  ${dLenaAm(d)}
   <div class="panel dsavebar"><div class="btns"><button type="button" class="btn" id="dsave">💾 儲存</button><button type="button" class="btn ghost" data-dtab="pm">晚上復盤 →</button>${saved?'<button type="button" class="btn ghost" id="ddel">刪除這天</button>':''}</div><p class="msg dsv" role="status"></p></div>`;
   return head+dMorningSummary(d)+`<div class="panel"><h3>🌜 晚上・復盤</h3>
   <label class="fl dgrp2">今天實際發生的事<textarea rows="4" data-d="evs" placeholder="想到什麼就寫，換行就算一件事。&#10;例：對圖的廠商態度很差，我很生氣&#10;朋友來跟我說謝謝">${rEsc(dEvText(d))}</textarea></label>
@@ -1929,19 +2069,18 @@ function dEditor(){
   ${cardQ(DK[0])}
   <p class="dgrp">今天的運勢・運勢／建議／心態</p>
   ${cardQ(DK[1])}${cardQ(DK[2])}${cardQ(DK[3])}
+  ${d.lena&&d.lena.cards.some(x=>x.c)?`<p class="dgrp">雷諾曼輔助</p><div class="dq"><div class="pc qmini">${lnFace(d.lena.cards.find(x=>x.c))}</div><div class="dqf"><span class="fl">雷諾曼・${dLnTag(d)}：對上今天哪件事？</span>
+    <div class="mchips evc" data-evk="lena" role="group" aria-label="雷諾曼對上哪件事">${dEvChips('lena')}</div>
+    <div class="mchips" role="group" aria-label="雷諾曼吻合程度">${DMATCH.map(m=>`<button type="button" class="mchip" data-m="lena" data-v="${m}" aria-pressed="${d.m_lena===m}">${m}</button>`).join('')}</div>
+    <input class="dnote" data-d="ev_lena" value="${rEsc(d.ev_lena)}" placeholder="補充（選填）" aria-label="雷諾曼補充"></div></div>`:''}
   <p class="dgrp">牌與牌之間的關聯（順便聯想）</p>
   ${dIn('rel1','日記牌 × 今天的運勢','同一件事？互補？對照？')}${dIn('rel2','建議 × 心態','建議怎麼回應我當下的心態？')}${dIn('rel3','其他值得注意的組合','例如重複的花色、數字、圖像')}${dIn('rel4','哪些牌其實對應不同的事？')}
   </div>
   <div class="panel"><div class="btns"><button type="button" class="btn" id="dmd">📋 複製去問 GPT</button></div><p class="msg" id="dmsg" role="status"></p><div id="dmdbox"></div>
   <label class="fl" style="margin-top:8px">💬 GPT 的統整（討論完把【今日統整】貼回來）<textarea rows="7" data-d="gpt" placeholder="【今日統整】…">${rEsc(d.gpt)}</textarea></label>
-  <details class="dold"${['b_','u_','pm_'].some(p=>DK.some(([k])=>d[p+k]))||d.best||d.forced||d.ask?' open':''}><summary>深入練習＋我的牌感收穫（有空再寫）</summary>
-   ${DK.map(([k,name])=>`<p class="dgrp">${name}・${dCardTag(dCardOf(d,k))}</p>${dIn('b_'+k,'圖像或牌義依據')}${dIn('u_'+k,'不吻合／尚未確認的地方')}`).join('')}
-   <p class="dgrp">我的牌感收穫</p>
-   <p class="hint">「個人牌義」會自動收進「牌義」分頁那張牌底下。</p>
-   ${DK.map(([k,name])=>{const c=dCardOf(d,k);return c&&c.c?dIn('pm_'+k,`個人牌義：${rEsc(c.c)}（${name}）`):''}).join('')}
-   ${dIn('best','哪個聯想最有圖像依據？')}${dIn('forced','哪個聯想可能是硬套？')}${dIn('ask','還想釐清的問題')}
-  </details>
-  ${old?`<details class="dold"><summary>之前版本寫的內容</summary>${old}</details>`:''}
+  <label class="fl dgrp2" style="margin-top:10px">📖 牌感筆記（有空再寫）<textarea rows="9" data-d="deep" placeholder="正義逆位 × 聖杯八逆位&#10;核心主題：&#10;牌面｜個人牌感：&#10;實際生活案例：&#10;兩張牌的關聯：&#10;解牌提醒：">${rEsc(d.deep)}</textarea></label>
+  <p class="hint">筆記裡提到哪張牌（例如正義、聖杯八），整段就會收進「牌義」分頁那張牌底下的「我的日記牌感」。</p>
+  ${old||oldDeep?`<details class="dold"><summary>之前版本寫的內容</summary>${old}${oldDeep}</details>`:''}
   </div>`+dSaveBar();
 }
 function dFpv(){return DDRAFT.fortune.map((c,i)=>`<div><div class="pc">${c.c?rFace(c):i+1}</div><span class="pvl">${rEsc(c.p)}</span></div>`).join('')}
@@ -1951,6 +2090,8 @@ function dMd(){
   L.push(`# ${d.date.replace(/-/g,'/')}｜每日塔羅日記`,'','## 今日抽牌');
   order.forEach(([k,n])=>L.push(`- ${n}：${ct(dCardOf(d,k))}`));
   d.fortune.slice(DFP.length).filter(c=>c.c).forEach(c=>L.push(`- ${c.p}：${ct(c)}`));
+  const dln=d.lena?d.lena.cards.filter(x=>x.c):[];
+  if(dln.length)L.push(`- 雷諾曼輔助：${dln.map(x=>x.c+(x.to?'（補充'+(DLTO.find(o=>o[0]===x.to)||['',''])[1]+'）':'')).join('＋')}`);
   L.push('','（日記牌是一早睡醒直接翻的；運勢、建議、心態是針對今天一整天，心態指我問這個問題的當下，用什麼心態面對今天。）');
   const evs=dEvList(d).map(x=>String(x).trim()).filter(Boolean);
   if(evs.length){L.push('','## 今天實際發生的事');evs.forEach((x,i)=>L.push(`${i+1}. ${x}`))}
@@ -1961,6 +2102,9 @@ function dMd(){
     if(d['b_'+k])L.push(`- 圖像或牌義依據：${d['b_'+k]}`);
     if(d['u_'+k])L.push(`- 不吻合／尚未確認：${d['u_'+k]}`);
     if(d['pm_'+k])L.push(`- 我的新牌感：${d['pm_'+k]}`)});
+  if(dln.length){const ek=d.e_lena,evl=dEvList(d),et=ek==='none'?'都沒有對上':(ek&&evl[+ek-1]?String(evl[+ek-1]).trim():''),en=d.ev_lena;
+    L.push('',`### 雷諾曼輔助：${dln.map(x=>x.c).join('＋')}`,`- 關鍵字：${dln.map(x=>x.c+'＝'+lnKw(x.c)).join('；')}`,`- 我認為的意思：${d.in_lena||''}`,`- 今天發生了什麼：${et}${en?(et?'（'+en+'）':en):''}`,`- 是否符合：${d.m_lena||''}`)}
+  if(d.deep)L.push('','## 我的牌感筆記',d.deep);
   const rel=[['日記牌 × 今天的運勢',d.rel1],['建議 × 心態',d.rel2],['其他組合',d.rel3],['對應不同事件的牌',d.rel4]].filter(x=>x[1]);
   if(rel.length){L.push('','## 我看到的牌與牌互動');rel.forEach(([k,v])=>L.push(`- ${k}：${v}`))}
   if(d.sum1||d.sum2||d.sum3||d.sum4)L.push('','## 我的整體解讀',`今天發生了${d.sum1||'＿＿'}，事情的發展是${d.sum2||'＿＿'}，當時我的感受是${d.sum3||'＿＿'}，我可以採取的方向是${d.sum4||'＿＿'}。`);
@@ -2002,8 +2146,16 @@ function dDrawEd(){const el=document.getElementById('dEd');if(el)el.innerHTML=dE
 function dRandIdx(n,exclude){const pool=CARDS.map((_,i)=>i).filter(i=>!exclude.has(CARDS[i].name));n=Math.min(n,pool.length);const a=new Uint32Array(n*2);crypto.getRandomValues(a);
   const out=[];for(let i=0;i<n;i++){const j=i+a[i]%(pool.length-i);[pool[i],pool[j]]=[pool[j],pool[i]];out.push({c:CARDS[pool[i]].name,r:a[n+i]%2===1})}return out}
 // 個人牌義收進「牌義」分頁
+const DNAMES=CARDS.map(c=>[c.name,c.name.replace(/\s/g,'').toUpperCase()]).sort((a,b)=>b[1].length-a[1].length);
+function dDeepCards(t,e){let s=String(t||'').replace(/\s/g,'').toUpperCase();const out=[];
+  const today=new Set([e&&e.diary&&e.diary.c].concat(((e&&e.fortune)||[]).map(c=>c.c)).filter(Boolean));
+  DNAMES.forEach(([name,nm])=>{let i,hit=false,rv=false;while((i=s.indexOf(nm))>=0){const after=s.slice(i+nm.length),ori=/^[（(]?[正逆]位?/.test(after);
+    if(today.has(name)||ori){hit=true;if(/^[（(]?逆/.test(after))rv=true}
+    s=s.slice(0,i)+'\u0000'.repeat(nm.length)+s.slice(i+nm.length)}if(hit)out.push([name,rv])});
+  return out}
 function dBuildSense(){
-  const S={};Object.values(DMAP).forEach(e=>DK.forEach(([k,name])=>{const t=e['pm_'+k],c=dCardOf(e,k);if(t&&c&&c.c){(S[c.c]=S[c.c]||[]).push({date:e.date,pos:name,r:c.r,text:t})}}));
+  const S={};Object.values(DMAP).forEach(e=>{DK.forEach(([k,name])=>{const t=e['pm_'+k],c=dCardOf(e,k);if(t&&c&&c.c){(S[c.c]=S[c.c]||[]).push({date:e.date,pos:name,r:c.r,text:t})}});
+    if(e.deep)dDeepCards(e.deep,e).forEach(([n,r])=>{(S[n]=S[n]||[]).push({date:e.date,pos:'牌感筆記',r,text:e.deep})})});
   Object.values(S).forEach(a=>a.sort((x,y)=>String(y.date).localeCompare(String(x.date))));DSENSE=S;
 }
 function dSenseHTML(c){
@@ -2027,7 +2179,7 @@ async function dFlush(){
   if(!dHas(DDRAFT)){dStatus('選好牌之後就會自動儲存');return}
   if(!DSTORE){dStatus('準備中…');DTIMER=setTimeout(dFlush,1500);return}
   if(DSAVING){DPEND=true;return}
-  DSAVING=true;const doc=Object.assign({},JSON.parse(JSON.stringify(DDRAFT)),{updated:Date.now()});DDRAFT.updated=doc.updated;
+  DSAVING=true;const doc=Object.assign({},JSON.parse(JSON.stringify(DDRAFT)),{updated:Date.now()});delete doc._lenaOff;DDRAFT.updated=doc.updated;
   const was=!!DMAP[doc.date];
   let ok=false;
   try{await DSTORE.save(doc);ok=true;DMAP[doc.date]=dNorm(doc);dBuildSense();if(!DTIMER&&!DPEND){DDIRTY=false;dBakDel(doc.date)}dDrawRest();
@@ -2041,7 +2193,10 @@ async function dFlush(){
   const box=document.getElementById('diaryBody');
   const syncF=()=>{if(DMORN===null)DMORN=true;const y=window.scrollY;dDrawEd();window.scrollTo(0,y);dQueue()};
   box.addEventListener('change',e=>{const t=e.target,fi=t.closest('[data-fi]');
-    if(t.id==='dcard'){DDRAFT.diary.c=t.value;syncF()}
+    if(t.id==='dlnon'){if(t.checked)DDRAFT.lena=DDRAFT._lenaOff||dLnBlank();else{DDRAFT._lenaOff=DDRAFT.lena;delete DDRAFT.lena}lnPref('tarot-lna-d',t.checked);syncF()}
+    else if(t.classList.contains('dls')&&DDRAFT.lena){const x=DDRAFT.lena.cards[+t.closest('[data-li]').dataset.li];if(x){x.c=t.value;syncF()}}
+    else if(t.classList.contains('dlto')&&DDRAFT.lena){const x=DDRAFT.lena.cards[+t.closest('[data-li]').dataset.li];if(x){x.to=t.value;syncF()}}
+    else if(t.id==='dcard'){DDRAFT.diary.c=t.value;syncF()}
     else if(t.id==='drev'){DDRAFT.diary.r=t.checked;syncF()}
     else if(t.id==='ddate'){if(t.value)dLoad(t.value)}
     else if(fi&&t.classList.contains('fcs')){DDRAFT.fortune[+fi.dataset.fi].c=t.value;syncF();dFRefresh()}
@@ -2071,6 +2226,10 @@ async function dFlush(){
     else if(t.id==='frand'){let n=parseInt(document.getElementById('fn').value,10);if(!(n>=1))n=DDRAFT.fortune.length;n=Math.min(n,20);
       while(DDRAFT.fortune.length<n)DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});
       const ex=new Set(DDRAFT.diary.c?[DDRAFT.diary.c]:[]);dRandIdx(n,ex).forEach((x,i)=>{DDRAFT.fortune[i].c=x.c;DDRAFT.fortune[i].r=x.r});syncF()}
+    else if(t.id==='dlrand'&&DDRAFT.lena){lnRand(DDRAFT.lena.cards.length).forEach((c,i)=>DDRAFT.lena.cards[i].c=c);syncF()}
+    else if(t.dataset.dln&&DDRAFT.lena){const n=+t.dataset.dln,L=DDRAFT.lena.cards;try{localStorage.setItem('tarot-lna-dn',String(n))}catch(err){}while(L.length<n)L.push({c:'',to:''});L.length=n;syncF()}
+    else if(t.id==='dladd'&&DDRAFT.lena){if(DDRAFT.lena.cards.length<5)DDRAFT.lena.cards.push({c:'',to:''});syncF()}
+    else if(t.id==='dlrm'&&DDRAFT.lena){if(DDRAFT.lena.cards.length>1)DDRAFT.lena.cards.pop();syncF()}
     else if(t.id==='fadd'){DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});syncF()}
     else if(t.id==='frm'){if(DDRAFT.fortune.length>DFP.length)DDRAFT.fortune.pop();syncF()}
     else if(t.id==='dmd'){const txt=dMd(),mb=document.getElementById('dmdbox');let ok=false;
@@ -2078,7 +2237,7 @@ async function dFlush(){
       document.getElementById('dmsg').textContent=ok?'已複製！貼給 GPT 討論，最後把【今日統整】貼回上面的「GPT 的統整」。':'沒辦法自動複製，請把下面的文字全選後複製，貼給 GPT。';
       if(!ok){mb.innerHTML=`<textarea class="dmdta" rows="12" readonly>${rEsc(txt)}</textarea>`;const ta=mb.querySelector('textarea');ta.focus();ta.select()}}
     else if(t.id==='ddel'){if(t.dataset.armed!=='1'){t.dataset.armed='1';t.textContent='確定刪除？再按一次';return}
-      clearTimeout(DTIMER);DTIMER=null;DDIRTY=false;t.disabled=true;try{await DSTORE.del(DDRAFT.date);delete DMAP[DDRAFT.date];dBuildSense();DDRAFT=dBlank(DSEL);DMORN=null;dDrawEd();dDrawRest()}catch(err){t.disabled=false;t.textContent='刪除失敗，再試一次'}}
+      clearTimeout(DTIMER);DTIMER=null;DDIRTY=false;t.disabled=true;try{await DSTORE.del(DDRAFT.date);delete DMAP[DDRAFT.date];dBuildSense();DDRAFT=dFresh(DSEL);DMORN=null;dDrawEd();dDrawRest()}catch(err){t.disabled=false;t.textContent='刪除失敗，再試一次'}}
     else if(t.dataset.day){dLoad(t.dataset.day);if(!document.documentElement.classList.contains('wide')){const ed=document.getElementById('dEd');if(ed)ed.scrollIntoView({block:'start',behavior:'smooth'})}}
     else if(t.dataset.mon){const [y,m]=DMONTH.split('-').map(Number),d=new Date(y,m-1+(+t.dataset.mon),1);DMONTH=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');dDrawRest()}
   });
@@ -2090,7 +2249,7 @@ function dApply(list){
   if(!DDIRTY){const e=DMAP[DSEL],act=document.activeElement,ed=document.getElementById('dEd');
     const typing=act&&ed&&ed.contains(act)&&/^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName);
     const same=e&&DDRAFT&&e.updated&&e.updated===DDRAFT.updated;
-    if(!typing&&!same){DDRAFT=e?dNorm(e):dBlank(DSEL);dDrawEd()}}
+    if(!typing&&!same){DDRAFT=e?dNorm(e):dFresh(DSEL);dDrawEd()}}
   dDrawRest();
   try{if(TAB==='cards')render()}catch(e){}
 }
@@ -2174,5 +2333,6 @@ document.addEventListener('click',async e=>{
     nPaint();}
 },true);
 </script>
+<script src="learn.js"></script>
 
 </body></html>
