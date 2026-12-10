@@ -1983,22 +1983,33 @@ function dNorm(e){
     else if(e.c)d.diary={c:e.c,r:!!e.r};
   }
   if(!Array.isArray(d.fortune)||!d.fortune.length)d.fortune=dBlank(e.date).fortune;
+  if(d.lena&&Array.isArray(d.lena.cards)){const W=d.lena.cards.filter(x=>!x.to);const P=d.lena.cards.filter(x=>x.to);
+    if(W.length&&!d.lenw)d.lenw={cards:W.map(x=>({c:x.c||''}))};
+    if(P.length){const by=new Map();P.forEach(x=>{if(!by.has(x.to))by.set(x.to,[]);if(by.get(x.to).length<3)by.get(x.to).push(x.c)});const out=[];let g=0;by.forEach((a,to)=>{if(a.length<2)a.push('');a.forEach(c=>out.push({c,to,g}));g++});d.lena.cards=out}else delete d.lena}
   delete d.c;delete d.r;delete d.cards;return d;
 }
-const dHas=e=>e&&((e.diary&&e.diary.c)||(e.fortune||[]).some(c=>c.c)||(e.lena&&(e.lena.cards||[]).some(c=>c.c)));
-const DLTO=[['','整天'],['diary','日記牌'],['fort','運勢'],['adv','建議'],['mind','心態']];
+const dHas=e=>e&&((e.diary&&e.diary.c)||(e.fortune||[]).some(c=>c.c)||(e.lena&&(e.lena.cards||[]).some(c=>c.c))||(e.lenw&&(e.lenw.cards||[]).some(c=>c.c)));
+const DLTO=[['diary','日記牌'],['fort','今日運勢'],['adv','建議'],['mind','心態']];
 const dLnN=()=>{let n=2;try{n=+localStorage.getItem('tarot-lna-dn')||2}catch(e){}return n===3?3:2};
-const dLnBlank=()=>({cards:Array.from({length:dLnN()},()=>({c:'',to:''}))});
-function dFresh(date){const d=dBlank(date);if(lnPref('tarot-lna-d'))d.lena=dLnBlank();return d}
-const dLnTag=d=>d.lena&&d.lena.cards.some(x=>x.c)?d.lena.cards.filter(x=>x.c).map(x=>rEsc(x.c)).join('＋'):'未選';
+const dLwBlank=()=>({cards:Array.from({length:dLnN()},()=>({c:''}))});
+const dLaBlank=()=>({cards:[{c:'',to:'diary',g:0},{c:'',to:'diary',g:0}]});
+function dFresh(date){const d=dBlank(date);if(lnPref('tarot-lna-d'))d.lena=dLaBlank();else if(lnPref('tarot-lnw-d'))d.lenw=dLwBlank();return d}
+const dLnAll=d=>[].concat(d.lena?d.lena.cards:[],d.lenw?d.lenw.cards:[]).filter(x=>x.c);
+const dLnTag=d=>{const a=dLnAll(d);return a.length?a.map(x=>rEsc(x.c)).join('＋'):'未選'};
+const dLnPos=to=>(DLTO.find(o=>o[0]===to)||['',''])[1];
+function dLnCardOf(d,to){return to==='diary'?d.diary:dCardOf(d,to)}
 function dLenaAm(d){
-  let h=`<div class="panel"><h3>🔮 早上・雷諾曼輔助</h3><label class="lnaon"><input type="checkbox" id="dlnon"${d.lena?' checked':''}> 啟動雷諾曼輔助</label>`;
-  if(d.lena){const L=d.lena.cards,used=new Set(L.map(x=>x.c).filter(Boolean));
-    h+=`<div class="mchips" role="group" aria-label="雷諾曼張數"><span class="hint" style="align-self:center">抽幾張：</span>${[2,3].map(n=>`<button type="button" class="mchip" data-dln="${n}" aria-pressed="${L.length===n}">${n===2?'兩張':'三張'}</button>`).join('')}</div><p class="hint">會記住你選的張數，之後每天照這個張數。雷諾曼沒有逆位；可以選它補充哪一張塔羅，不選就是補充整天。</p>`
-    +L.map((x,j)=>`<div class="rrow rlena" data-li="${j}"><div class="pl"><b class="ln">雷</b><span>雷諾曼 ${j+1}${x.c?`<small>${rEsc(lnKw(x.c))}</small>`:''}</span></div><select class="dls" aria-label="雷諾曼 ${j+1}：選牌">${lnOpts(x.c,used)}</select><select class="dlto" aria-label="雷諾曼 ${j+1} 補充哪一張">${DLTO.map(([v,l])=>`<option value="${v}"${(x.to||'')===v?' selected':''}>補充：${l}</option>`).join('')}</select></div>`).join('')
-    +`<div class="btns"><button type="button" class="btn ghost" id="dlrand">🔮 幫我抽</button></div>`
-    +`<div class="pv"><div class="pvrow">${L.map((x,j)=>`<div><div class="pc">${x.c?lnFace(x):'雷'}</div><span class="pvl ln">${rEsc((DLTO.find(o=>o[0]===(x.to||''))||DLTO[0])[1])}</span></div>`).join('')}</div></div>`
-    +dIn('in_lena','我認為這組雷諾曼的意思（早上先寫，幾個關鍵字也可以）')}
+  const all=[].concat(d.lena?d.lena.cards:[],d.lenw?d.lenw.cards:[]),used=new Set(all.map(x=>x.c).filter(Boolean));
+  let h=`<div class="panel"><h3>🔮 早上・雷諾曼</h3><div class="lnatop"><label class="lnaon"><input type="checkbox" id="dlnon"${d.lena?' checked':''}> 雷諾曼輔助（補充單一張）</label><label class="lnaon lnwon"><input type="checkbox" id="dlwon"${d.lenw?' checked':''}> 雷諾曼補充（整天再問一次）</label></div><p class="hint" style="margin:0">兩種擇一：補充某一張塔羅，或整天用雷諾曼再問一次。雷諾曼沒有逆位。</p>${d._lnAsk?`<p class="msg" style="margin:0;color:#b4513a">${d._lnAsk==='a'?'勾「補充單一張」會清掉「整天再問一次」已選的雷諾曼，確定的話再勾一次。':'勾「整天再問一次」會清掉「補充單一張」已選的雷諾曼，確定的話再勾一次。'}</p>`:''}`;
+  const sel=(x,cls,attr,rm)=>`<div class="lnone" ${attr}><select class="${cls}" aria-label="雷諾曼：選牌">${lnOpts(x.c,used)}</select><small>${x.c?rEsc(lnKw(x.c)):'&nbsp;'}${rm?' <button type="button" class="xb" id="dlrm3" aria-label="移除第三張">✕</button>':''}</small></div>`;
+  if(d.lena){const L=d.lena.cards,G=lnGroups(L),taken=g=>new Set(L.filter(x=>x.g!==g).map(x=>x.to)),free=DLTO.some(([v])=>!L.some(x=>x.to===v));
+    const po=(g,v)=>{const tk=taken(g);return DLTO.map(([k,l])=>{const c=dLnCardOf(d,k),dis=tk.has(k)&&v!==k;return `<option value="${k}"${v===k?' selected':''}${dis?' disabled':''}>${l}${c&&c.c?'（'+rEsc(c.c)+(c.r?'逆':'')+'）':''}${dis?'・已補充':''}</option>`}).join('')};
+    h+=`<p class="hint">先選要補充哪一張，再選雷諾曼。每一張只補充一次，兩張，需要時可以加到三張。</p>`+[...G.entries()].map(([g,ix])=>`<div class="lngrp" data-dlg="${g}"><div class="lnhd"><b class="lnb">雷</b><span>補充</span><select class="dlto" aria-label="補充哪一張">${po(g,L[ix[0]].to)}</select>${G.size>1?'<button type="button" class="xb" id="dlrmg" aria-label="移除這組雷諾曼">✕</button>':''}</div><div class="lnpair${ix.length>2?' l3':''}">${ix.map((j,k)=>sel(L[j],'dls',`data-li="${j}"`,k===2)).join('')}</div><div class="btns" style="margin:0"><button type="button" class="hdraw" id="dlrandg">🎲 抽</button>${ix.length<3?'<button type="button" class="lnk" id="dladd3">＋ 第三張</button>':''}</div></div>`).join('')
+      +(free?'<button type="button" class="lnk" id="dladdg">＋ 再補充一張</button>':'')}
+  if(d.lenw){const W=d.lenw.cards;
+    h+=`<div class="lngrp"><div class="lnhd"><b class="lnb">整</b><span>整天用雷諾曼再問一次，抽</span><span class="lnwn">${[2,3].map(n=>`<button type="button" class="mchip" data-dln="${n}" aria-pressed="${W.length===n}">${n===2?'兩張':'三張'}</button>`).join('')}</span></div><p class="hint" style="margin:0">會記住你選的張數，之後每天照這個張數。</p><div class="lnpair lw">${W.map((x,j)=>sel(x,'dlws',`data-lw="${j}"`,false)).join('')}</div><div class="btns" style="margin:0"><button type="button" class="btn ghost" id="dlrand">🔮 幫我抽</button></div></div>`}
+  if(d.lena||d.lenw){const pv=[].concat(d.lena?[...lnGroups(d.lena.cards).values()].map(ix=>[dLnPos(d.lena.cards[ix[0]].to),ix.map(j=>d.lena.cards[j])]):[],d.lenw?[['整天',d.lenw.cards]]:[]);
+    h+=`<div class="pv"><div class="pvrow">${pv.map(([l,a])=>a.map(x=>`<div><div class="pc">${x.c?lnFace(x):'雷'}</div><span class="pvl ln">${rEsc(l)}</span></div>`).join('')).join('')}</div></div>`+dIn('in_lena','我認為這組雷諾曼的意思（早上先寫，幾個關鍵字也可以）')}
   return h+'</div>'}
 const dCardOf=(d,k)=>k==='diary'?d.diary:(d.fortune.find(c=>c.p===({fort:'今日運勢',mind:'心態',adv:'建議'})[k])||null);
 function dLoad(date){if(DTIMER||DDIRTY)dFlush();DMORN=null;DTAB=null;DSEL=date;DMONTH=date.slice(0,7);const e=DMAP[date];DDRAFT=e?dNorm(e):dFresh(date);DDIRTY=false;dDrawEd();dDrawRest()}
@@ -2025,8 +2036,8 @@ function dDefTab(d){const saved=!!DMAP[d.date],full=d.diary.c&&d.fortune.slice(0
 function dMorningSummary(d){
   const rows=[['日記牌',d.diary,'in_diary']].concat(d.fortune.map(c=>[c.p,c,DINK[c.p]]));
   return `<div class="panel"><div class="dmh2"><h3>🌙☀️ 早上的牌</h3><button type="button" class="btn ghost" data-dtab="am">編輯早上</button></div>
-  <div class="pvrow">${rows.map(([p,c])=>`<div><div class="pc">${c&&c.c?rFace(c):'?'}</div><span class="pvl">${rEsc(p)}</span></div>`).join('')}${d.lena?d.lena.cards.filter(x=>x.c).map(x=>`<div><div class="pc">${lnFace(x)}</div><span class="pvl ln">雷諾曼</span></div>`).join(''):''}</div>
-  ${rows.some(([,,k])=>k&&d[k])||(d.lena&&d.in_lena)?`<ul class="dmeans">${rows.filter(([,,k])=>k&&d[k]).map(([p,c,k])=>`<li><b>${rEsc(p)}・${dCardTag(c)}</b>：${rEsc(d[k])}</li>`).join('')}${d.lena&&d.in_lena?`<li><b>雷諾曼・${dLnTag(d)}</b>：${rEsc(d.in_lena)}</li>`:''}</ul>`:''}</div>`;
+  <div class="pvrow">${rows.map(([p,c])=>`<div><div class="pc">${c&&c.c?rFace(c):'?'}</div><span class="pvl">${rEsc(p)}</span></div>`).join('')}${[].concat(d.lena?d.lena.cards.filter(x=>x.c).map(x=>[x,'雷・'+dLnPos(x.to)]):[],d.lenw?d.lenw.cards.filter(x=>x.c).map(x=>[x,'雷・整天']):[]).map(([x,l])=>`<div><div class="pc">${lnFace(x)}</div><span class="pvl ln">${rEsc(l)}</span></div>`).join('')}</div>
+  ${rows.some(([,,k])=>k&&d[k])||((d.lena||d.lenw)&&d.in_lena)?`<ul class="dmeans">${rows.filter(([,,k])=>k&&d[k]).map(([p,c,k])=>`<li><b>${rEsc(p)}・${dCardTag(c)}</b>：${rEsc(d[k])}</li>`).join('')}${(d.lena||d.lenw)&&d.in_lena?`<li><b>雷諾曼・${dLnTag(d)}</b>：${rEsc(d.in_lena)}</li>`:''}</ul>`:''}</div>`;
 }
 function dSaveBar(){return `<div class="panel dsavebar"><div class="btns"><button type="button" class="btn" id="dsave">💾 儲存</button>${DMAP[DDRAFT.date]?'<button type="button" class="btn ghost" id="ddel">刪除這天</button>':''}</div><p class="msg dsv" role="status"></p></div>`}
 function dEditor(){
@@ -2069,7 +2080,7 @@ function dEditor(){
   ${cardQ(DK[0])}
   <p class="dgrp">今天的運勢・運勢／建議／心態</p>
   ${cardQ(DK[1])}${cardQ(DK[2])}${cardQ(DK[3])}
-  ${d.lena&&d.lena.cards.some(x=>x.c)?`<p class="dgrp">雷諾曼輔助</p><div class="dq"><div class="pc qmini">${lnFace(d.lena.cards.find(x=>x.c))}</div><div class="dqf"><span class="fl">雷諾曼・${dLnTag(d)}：對上今天哪件事？</span>
+  ${dLnAll(d).length?`<p class="dgrp">雷諾曼</p><div class="dq"><div class="pc qmini">${lnFace(dLnAll(d)[0])}</div><div class="dqf"><span class="fl">雷諾曼・${dLnTag(d)}：對上今天哪件事？</span>
     <div class="mchips evc" data-evk="lena" role="group" aria-label="雷諾曼對上哪件事">${dEvChips('lena')}</div>
     <div class="mchips" role="group" aria-label="雷諾曼吻合程度">${DMATCH.map(m=>`<button type="button" class="mchip" data-m="lena" data-v="${m}" aria-pressed="${d.m_lena===m}">${m}</button>`).join('')}</div>
     <input class="dnote" data-d="ev_lena" value="${rEsc(d.ev_lena)}" placeholder="補充（選填）" aria-label="雷諾曼補充"></div></div>`:''}
@@ -2090,8 +2101,9 @@ function dMd(){
   L.push(`# ${d.date.replace(/-/g,'/')}｜每日塔羅日記`,'','## 今日抽牌');
   order.forEach(([k,n])=>L.push(`- ${n}：${ct(dCardOf(d,k))}`));
   d.fortune.slice(DFP.length).filter(c=>c.c).forEach(c=>L.push(`- ${c.p}：${ct(c)}`));
-  const dln=d.lena?d.lena.cards.filter(x=>x.c):[];
-  if(dln.length)L.push(`- 雷諾曼輔助：${dln.map(x=>x.c+(x.to?'（補充'+(DLTO.find(o=>o[0]===x.to)||['',''])[1]+'）':'')).join('＋')}`);
+  const dln=dLnAll(d);
+  if(d.lena&&d.lena.cards.some(x=>x.c)){const by=new Map();d.lena.cards.filter(x=>x.c).forEach(x=>{if(!by.has(x.to))by.set(x.to,[]);by.get(x.to).push(x.c)});by.forEach((a,to)=>L.push(`- 雷諾曼補充「${dLnPos(to)}」：${a.join('＋')}`))}
+  if(d.lenw&&d.lenw.cards.some(x=>x.c))L.push(`- 雷諾曼整天再問一次：${d.lenw.cards.filter(x=>x.c).map(x=>x.c).join('＋')}`);
   L.push('','（日記牌是一早睡醒直接翻的；運勢、建議、心態是針對今天一整天，心態指我問這個問題的當下，用什麼心態面對今天。）');
   const evs=dEvList(d).map(x=>String(x).trim()).filter(Boolean);
   if(evs.length){L.push('','## 今天實際發生的事');evs.forEach((x,i)=>L.push(`${i+1}. ${x}`))}
@@ -2103,7 +2115,7 @@ function dMd(){
     if(d['u_'+k])L.push(`- 不吻合／尚未確認：${d['u_'+k]}`);
     if(d['pm_'+k])L.push(`- 我的新牌感：${d['pm_'+k]}`)});
   if(dln.length){const ek=d.e_lena,evl=dEvList(d),et=ek==='none'?'都沒有對上':(ek&&evl[+ek-1]?String(evl[+ek-1]).trim():''),en=d.ev_lena;
-    L.push('',`### 雷諾曼輔助：${dln.map(x=>x.c).join('＋')}`,`- 關鍵字：${dln.map(x=>x.c+'＝'+lnKw(x.c)).join('；')}`,`- 我認為的意思：${d.in_lena||''}`,`- 今天發生了什麼：${et}${en?(et?'（'+en+'）':en):''}`,`- 是否符合：${d.m_lena||''}`)}
+    L.push('',`### 雷諾曼：${dln.map(x=>x.c).join('＋')}`,`- 關鍵字：${dln.map(x=>x.c+'＝'+lnKw(x.c)).join('；')}`,`- 我認為的意思：${d.in_lena||''}`,`- 今天發生了什麼：${et}${en?(et?'（'+en+'）':en):''}`,`- 是否符合：${d.m_lena||''}`)}
   if(d.deep)L.push('','## 我的牌感筆記',d.deep);
   const rel=[['日記牌 × 今天的運勢',d.rel1],['建議 × 心態',d.rel2],['其他組合',d.rel3],['對應不同事件的牌',d.rel4]].filter(x=>x[1]);
   if(rel.length){L.push('','## 我看到的牌與牌互動');rel.forEach(([k,v])=>L.push(`- ${k}：${v}`))}
@@ -2179,7 +2191,7 @@ async function dFlush(){
   if(!dHas(DDRAFT)){dStatus('選好牌之後就會自動儲存');return}
   if(!DSTORE){dStatus('準備中…');DTIMER=setTimeout(dFlush,1500);return}
   if(DSAVING){DPEND=true;return}
-  DSAVING=true;const doc=Object.assign({},JSON.parse(JSON.stringify(DDRAFT)),{updated:Date.now()});delete doc._lenaOff;DDRAFT.updated=doc.updated;
+  DSAVING=true;const doc=Object.assign({},JSON.parse(JSON.stringify(DDRAFT)),{updated:Date.now()});delete doc._lenaOff;delete doc._lenwOff;delete doc._lnAsk;delete doc._keepNote;DDRAFT.updated=doc.updated;
   const was=!!DMAP[doc.date];
   let ok=false;
   try{await DSTORE.save(doc);ok=true;DMAP[doc.date]=dNorm(doc);dBuildSense();if(!DTIMER&&!DPEND){DDIRTY=false;dBakDel(doc.date)}dDrawRest();
@@ -2193,9 +2205,15 @@ async function dFlush(){
   const box=document.getElementById('diaryBody');
   const syncF=()=>{if(DMORN===null)DMORN=true;const y=window.scrollY;dDrawEd();window.scrollTo(0,y);dQueue()};
   box.addEventListener('change',e=>{const t=e.target,fi=t.closest('[data-fi]');
-    if(t.id==='dlnon'){if(t.checked)DDRAFT.lena=DDRAFT._lenaOff||dLnBlank();else{DDRAFT._lenaOff=DDRAFT.lena;delete DDRAFT.lena}lnPref('tarot-lna-d',t.checked);syncF()}
+    if((t.id==='dlnon'&&DDRAFT.lenw||t.id==='dlwon'&&DDRAFT.lena)&&t.checked){const A=t.id==='dlnon',o=A?DDRAFT.lenw:DDRAFT.lena,k=A?'a':'w';
+      if(o.cards.some(x=>x.c)&&DDRAFT._lnAsk!==k){t.checked=false;DDRAFT._lnAsk=k;dDrawEd();return}
+      if(A){delete DDRAFT.lenw;delete DDRAFT._lenwOff;lnPref('tarot-lnw-d',false)}else{delete DDRAFT.lena;delete DDRAFT._lenaOff;lnPref('tarot-lna-d',false)}}
+    if(t.id==='dlnon'||t.id==='dlwon')delete DDRAFT._lnAsk;
+    if(t.id==='dlnon'){if(t.checked)DDRAFT.lena=DDRAFT._lenaOff||dLaBlank();else{DDRAFT._lenaOff=DDRAFT.lena;delete DDRAFT.lena}lnPref('tarot-lna-d',t.checked);syncF()}
+    else if(t.id==='dlwon'){if(t.checked)DDRAFT.lenw=DDRAFT._lenwOff||dLwBlank();else{DDRAFT._lenwOff=DDRAFT.lenw;delete DDRAFT.lenw}lnPref('tarot-lnw-d',t.checked);syncF()}
     else if(t.classList.contains('dls')&&DDRAFT.lena){const x=DDRAFT.lena.cards[+t.closest('[data-li]').dataset.li];if(x){x.c=t.value;syncF()}}
-    else if(t.classList.contains('dlto')&&DDRAFT.lena){const x=DDRAFT.lena.cards[+t.closest('[data-li]').dataset.li];if(x){x.to=t.value;syncF()}}
+    else if(t.classList.contains('dlws')&&DDRAFT.lenw){const x=DDRAFT.lenw.cards[+t.closest('[data-lw]').dataset.lw];if(x){x.c=t.value;syncF()}}
+    else if(t.classList.contains('dlto')&&DDRAFT.lena){const g=+t.closest('[data-dlg]').dataset.dlg;DDRAFT.lena.cards.forEach(x=>{if(x.g===g)x.to=t.value});syncF()}
     else if(t.id==='dcard'){DDRAFT.diary.c=t.value;syncF()}
     else if(t.id==='drev'){DDRAFT.diary.r=t.checked;syncF()}
     else if(t.id==='ddate'){if(t.value)dLoad(t.value)}
@@ -2226,10 +2244,14 @@ async function dFlush(){
     else if(t.id==='frand'){let n=parseInt(document.getElementById('fn').value,10);if(!(n>=1))n=DDRAFT.fortune.length;n=Math.min(n,20);
       while(DDRAFT.fortune.length<n)DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});
       const ex=new Set(DDRAFT.diary.c?[DDRAFT.diary.c]:[]);dRandIdx(n,ex).forEach((x,i)=>{DDRAFT.fortune[i].c=x.c;DDRAFT.fortune[i].r=x.r});syncF()}
-    else if(t.id==='dlrand'&&DDRAFT.lena){lnRand(DDRAFT.lena.cards.length).forEach((c,i)=>DDRAFT.lena.cards[i].c=c);syncF()}
-    else if(t.dataset.dln&&DDRAFT.lena){const n=+t.dataset.dln,L=DDRAFT.lena.cards;try{localStorage.setItem('tarot-lna-dn',String(n))}catch(err){}while(L.length<n)L.push({c:'',to:''});L.length=n;syncF()}
-    else if(t.id==='dladd'&&DDRAFT.lena){if(DDRAFT.lena.cards.length<5)DDRAFT.lena.cards.push({c:'',to:''});syncF()}
-    else if(t.id==='dlrm'&&DDRAFT.lena){if(DDRAFT.lena.cards.length>1)DDRAFT.lena.cards.pop();syncF()}
+    else if(t.id==='dlrand'&&DDRAFT.lenw){const ex=new Set(DDRAFT.lena?DDRAFT.lena.cards.map(x=>x.c).filter(Boolean):[]);lnRand(DDRAFT.lenw.cards.length,ex).forEach((c,i)=>DDRAFT.lenw.cards[i].c=c);syncF()}
+    else if(t.dataset.dln&&DDRAFT.lenw){const n=+t.dataset.dln,W=DDRAFT.lenw.cards;try{localStorage.setItem('tarot-lna-dn',String(n))}catch(err){}while(W.length<n)W.push({c:''});W.length=n;syncF()}
+    else if((t.id==='dlrandg'||t.id==='dladd3'||t.id==='dlrmg')&&DDRAFT.lena){const L=DDRAFT.lena.cards,g=+t.closest('[data-dlg]').dataset.dlg,ix=lnGroups(L).get(g)||[];
+      if(t.id==='dlrandg'){const u=new Set(L.map(x=>x.c).filter(Boolean));const emp=ix.filter(j=>!L[j].c);const tgt=emp.length?emp:ix;tgt.forEach(j=>u.delete(L[j].c));lnRand(tgt.length,u).forEach((c,k)=>L[tgt[k]].c=c)}
+      else if(t.id==='dladd3'){if(ix.length<3){const last=ix[ix.length-1];L.splice(last+1,0,{c:'',to:L[last].to,g})}}
+      else DDRAFT.lena.cards=L.filter(x=>x.g!==g);syncF()}
+    else if(t.id==='dlrm3'&&DDRAFT.lena){DDRAFT.lena.cards.splice(+t.closest('[data-li]').dataset.li,1);syncF()}
+    else if(t.id==='dladdg'&&DDRAFT.lena){const L=DDRAFT.lena.cards;lnGroups(L);const f=DLTO.find(([v])=>!L.some(x=>x.to===v));if(f){const g=Math.max(-1,...L.map(x=>x.g))+1;L.push({c:'',to:f[0],g},{c:'',to:f[0],g})}syncF()}
     else if(t.id==='fadd'){DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});syncF()}
     else if(t.id==='frm'){if(DDRAFT.fortune.length>DFP.length)DDRAFT.fortune.pop();syncF()}
     else if(t.id==='dmd'){const txt=dMd(),mb=document.getElementById('dmdbox');let ok=false;
