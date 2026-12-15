@@ -120,8 +120,6 @@ html.tl-lock,html.tl-lock body{overflow:hidden}
 #tl .row.r-up{border-left:4px solid var(--ok)}#tl .row.r-rv{border-left:4px solid var(--bad);display:block}
 #tl .row ul{margin:0;padding-left:18px}
 #tl .row small{color:var(--muted)}
-#tl .row.pairs{display:flex;flex-wrap:wrap;gap:6px}
-#tl .row.pairs span{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:13px}
 #tl .fan2{display:flex;gap:6px;justify-content:center}
 #tl .end{text-align:center;padding-top:30px}
 #tl .end .big{font-size:56px}

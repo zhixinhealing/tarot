@@ -25,13 +25,13 @@ const MAJS=suitIdx("maj");
 /* ===== 學習路徑 ===== */
 const UNITS=[
  {t:"大阿爾克那（上）",d:"0 愚人～10 命運之輪",ls:[{k:"learn",c:[0,1,2]},{k:"learn",c:[3,4,5]},{k:"learn",c:[6,7,8]},{k:"learn",c:[9,10]},{k:"review",c:MAJS.slice(0,11),n:"單元複習"}]},
- {t:"大阿爾克那（下）",d:"11 正義～21 世界",ls:[{k:"learn",c:[11,12,13]},{k:"learn",c:[14,15,16]},{k:"learn",c:[17,18,19]},{k:"learn",c:[20,21]},{k:"review",c:MAJS.slice(11),n:"單元複習"},{k:"hero",n:"英雄之旅（學思酷）"},{k:"flow",n:"流變之輪"},{k:"review",c:MAJS,n:"22 張大牌總複習"}]}
+ {t:"大阿爾克那（下）",d:"11 正義～21 世界",ls:[{k:"learn",c:[11,12,13]},{k:"learn",c:[14,15,16]},{k:"learn",c:[17,18,19]},{k:"learn",c:[20,21]},{k:"review",c:MAJS.slice(11),n:"單元複習"},{k:"hero",n:"英雄之旅（學思酷）"},{k:"review",c:MAJS,n:"22 張大牌總複習",id:"u1l7"}]}
 ];
 ["wand","cup","sword","pent"].forEach(s=>{const p=pipsOf(s),ct=courtsOf(s);
  UNITS.push({t:SN[s]+"（"+XSK.suit[s][0]+"）",d:SN[s]+" ACE～十＋宮廷牌",s,ls:[{k:"suit",s,n:SN[s]+"・"+XSK.suit[s][0]+"元素"},{k:"learn",c:p.slice(0,3)},{k:"learn",c:p.slice(3,6)},{k:"learn",c:p.slice(6,10)},{k:"review",c:p,n:"數字牌複習"},{k:"learn",c:ct,n:SN[s]+"宮廷牌"},{k:"review",c:suitIdx(s),n:"單元複習"}]})});
 UNITS.push({t:"正逆位與總複習",d:"78 張混合練習",ls:[{k:"updown",c:ALL,n:"正位還是逆位？"},{k:"rev",c:ALL,n:"看逆位找牌義"},{k:"sym",c:ALL.filter(i=>(C(i).sym||[]).length),n:"牌面象徵"},{k:"xsk",c:ALL,n:"學思酷講義"},{k:"review",c:ALL,n:"78 張總複習"}]});
 const CN="一二三四五六七八九十";
-const LESSONS=[];UNITS.forEach((u,ui)=>u.ls.forEach((l,li)=>{l.id=`u${ui}l${li}`;l.u=ui;l.name=l.n||("認識 "+l.c.map(i=>C(i).name).join("・"));LESSONS.push(l)}));
+const LESSONS=[];UNITS.forEach((u,ui)=>u.ls.forEach((l,li)=>{l.id=l.id||`u${ui}l${li}`;l.u=ui;l.name=l.n||("認識 "+l.c.map(i=>C(i).name).join("・"));LESSONS.push(l)}));
 
 /* ===== 狀態與儲存 ===== */
 const DAY=()=>{const t=new Date();return Math.floor((t.getTime()-t.getTimezoneOffset()*6e4)/864e5)};
@@ -79,11 +79,7 @@ const QT={
  motto(n){const m=xMotto(n);if(!m)return null;const c=C(n);const pool=Object.keys(XSK.court).filter(k=>k!==c.name&&XSK.court[k][0]);
   return{t:"學思酷講義",q:`「${m}」是哪張宮廷牌說的話？`,opts:sh([c.name,...pick(pool,3)]).map(x=>({v:x,l:x})),a:c.name,ex:`${c.name}：「${m}」`}},
  stage(n){const st=xStage(n);if(st.length!==1)return null;const all=XSK.hero.map(x=>x[0]);
-  return{t:"英雄之旅",q:`在英雄之旅裡，「${C(n).name}」在哪個階段？`,card:n,opts:sh([st[0],...pick(all.filter(x=>x!==st[0]),3)]).map(x=>({v:x,l:x})),a:st[0],ex:`${C(n).name}：${st[0]}`}},
- pair(n){const f=C(n).flow;if(!f)return null;const p=IDX[f[0]];if(p==null)return null;
-  return{t:"流變之輪",q:`流變之輪裡，「${C(n).name}」的對牌是？`,card:n,g2:true,opts:sh([p,...others(p,3,MAJS.filter(x=>x!==n))]).map(x=>({v:x,card:x,l:C(x).name})),a:p,ex:`${C(n).name} ↔ ${f[0]}：${f[1]}`}},
- cure(n){const f=C(n).flow;if(!f)return null;const ds=pick(MAJS.filter(x=>x!==n&&C(x).flow),3).map(x=>C(x).flow[3]);
-  return{t:"逆位解藥",q:`「${C(n).name}」逆位時的解藥是？`,card:n,rv:true,opts:sh([f[3],...ds]).map(x=>({v:x,l:x})),a:f[3],ex:`${C(n).name}逆位 → 用 ${f[0]} 當解藥：${f[3]}`}}
+  return{t:"英雄之旅",q:`在英雄之旅裡，「${C(n).name}」在哪個階段？`,card:n,opts:sh([st[0],...pick(all.filter(x=>x!==st[0]),3)]).map(x=>({v:x,l:x})),a:st[0],ex:`${C(n).name}：${st[0]}`}}
 };
 const ok=q=>q;
 function firstQ(list){for(const f of sh(list)){const q=f();if(q)return q}return null}
@@ -111,9 +107,6 @@ function buildLesson(les){
   const qs=[];XSK.hero.forEach(st=>{const cs=st[1].split("、").map(s=>s==="皇后"?"女皇":s).filter(s=>IDX[s]!=null);if(!cs.length)return;const a=IDX[one(cs)];const ds=pick(MAJS.filter(x=>!cs.includes(C(x).name)),3);
    qs.push({q:{t:"英雄之旅",q:`英雄之旅「${st[0]}」對應哪張牌？`,g2:true,opts:sh([a,...ds]).map(x=>({v:x,card:x,l:C(x).name})),a,ex:`${st[0]}：${st[1]}`},n:a})});
   steps=steps.concat(pick(qs,6));MAJS.map(n=>QT.stage(n)).filter(Boolean).slice(0).sort(()=>Math.random()-.5).slice(0,3).forEach(q=>steps.push({q,n:q.card}))}
- else if(les.k==="flow"){steps.push({intro:"flow"});
-  pick(MAJS.filter(n=>C(n).flow),6).forEach(n=>steps.push({q:QT.pair(n),n}));
-  pick(MAJS.filter(n=>C(n).flow),3).forEach(n=>steps.push({q:QT.cure(n),n}))}
  else if(les.k==="updown")steps=setOf(n=>QT.updown(n),les.c,10);
  else if(les.k==="rev")steps=setOf((n,p)=>QT.rev(n,p),les.c,10);
  else if(les.k==="sym")steps=setOf((n,p)=>QT.sym(n,p),les.c,10);
@@ -127,12 +120,11 @@ function startLesson(les,mode){
  LS={les,mode:mode||"lesson",steps,i:0,right:0,wrong:0,answered:false,sel:null};
  $("#tlLs").classList.add("on");document.documentElement.classList.add("tl-lock");renderStep()}
 function list(a,n){return `<ul>${a.slice(0,n||a.length).map(x=>`<li>${h(x)}</li>`).join("")}</ul>`}
-function learnCard(n){const c=C(n),t=xTitle(n),m=xMotto(n),st=c.suit==="maj"?xStage(n):[],f=c.flow;
+function learnCard(n){const c=C(n),t=xTitle(n),m=xMotto(n),st=c.suit==="maj"?xStage(n):[];
  let x="";
  if(t)x+=`<div class="row"><b>學思酷講義</b>${h(t[0])}<br><small>${h(t[1].split("|").join("、"))}</small></div>`;
  if(m)x+=`<div class="row"><b>學思酷・心聲</b>「${h(m)}」</div>`;
  if(st.length)x+=`<div class="row"><b>英雄之旅（學思酷）</b>${h(st.join("、"))}</div>`;
- if(f)x+=`<div class="row"><b>流變之輪</b>對牌：${h(f[0])}<br><small>逆位解藥：${h(f[3])}</small></div>`;
  return `${face(n,"lg")}<div class="nm">${h(c.name)}<small>${h(c.en)}</small></div><div class="key">${h(c.key)}</div>
  <div class="rows">${c.court&&(c.p||[]).length?`<div class="row"><b>與問題相關的本人或他人</b>${h(c.p.join("、"))}</div>`:""}
  <div class="row r-up"><b>正位</b>${list(UP(n),8)}</div><div class="row r-rv"><b>逆位</b>${list(RV(n),8)}</div>${x}</div>`}
@@ -149,11 +141,6 @@ function renderStep(){
   ft.innerHTML=`<button class="btn w100" onclick="TL.next()">開始練習</button>`;return}
  if(st.intro==="hero"){bd.innerHTML=`<div class="learn"><p class="qt">學思酷講義</p><div class="nm">英雄之旅</div>
   <div class="rows">${XSK.hero.map(x=>`<div class="row"><b>${h(x[0])}</b>${h(x[1].replace(/皇后/g,"女皇"))}</div>`).join("")}</div></div>`;
-  ft.innerHTML=`<button class="btn w100" onclick="TL.next()">開始練習</button>`;return}
- if(st.intro==="flow"){const seen=new Set();const pairs=MAJS.filter(n=>{const f=C(n).flow;if(!f||seen.has(C(n).name))return false;seen.add(f[0]);return true});
-  bd.innerHTML=`<div class="learn"><p class="qt">看牌技巧</p><div class="nm">流變之輪</div>
-  <div class="rows"><div class="row">兩兩牌（編號相加為 20）互為「解藥」，命運之輪跟世界除外</div><div class="row">用法：一張牌出現逆位時，拿它的對牌（正位）來當解藥</div>
-  <div class="row pairs">${pairs.map(n=>`<span>${h(C(n).name)} ↔ ${h(C(n).flow[0])}</span>`).join("")}</div></div></div>`;
   ft.innerHTML=`<button class="btn w100" onclick="TL.next()">開始練習</button>`;return}
  const q=st.q;
  bd.innerHTML=`<p class="qt">${h(q.t)}</p><h2 class="qq">${h(q.q)}</h2>${q.card!=null?`<div class="qcard">${face(q.card,"md",q.rv)}</div>`:""}
@@ -191,7 +178,7 @@ $("#tlX").onclick=()=>{if(LS&&LS.i>0&&!confirm("確定要離開嗎？這一關�
 
 /* ===== 畫面 ===== */
 function paintTop(){$("#tlStreak").textContent=ST.streak;$("#tlXp").textContent=ST.xp;$("#tlHeart").textContent=ST.hearts}
-function lessonCards(l){return l.c?l.c:l.s?pipsOf(l.s):l.k==="flow"?[0,20,1]:[0,1,2]}
+function lessonCards(l){return l.c?l.c:l.s?pipsOf(l.s):[0,1,2]}
 function renderLearn(){
  const ui=unlockedIdx(),cur=LESSONS[Math.min(ui,LESSONS.length-1)],u=UNITS[cur.u];
  const uDone=u.ls.filter(l=>ST.done[l.id]).length,hr=new Date().getHours(),greet=hr<11?"早安":hr<18?"午安":"晚安";
@@ -224,7 +211,6 @@ function practiceSet(kind){
  else if(kind==="rev")steps=setOf((n,p)=>QT.rev(n,p),pool,10);
  else if(kind==="sym")steps=setOf((n,p)=>QT.sym(n,p),pool.filter(n=>(C(n).sym||[]).length).length>=4?pool.filter(n=>(C(n).sym||[]).length):ALL,10);
  else if(kind==="xsk")steps=setOf((n,p)=>firstQ([()=>QT.title(n,p),()=>QT.motto(n),()=>QT.stage(n)]),ALL,10);
- else if(kind==="flow")steps=setOf(n=>firstQ([()=>QT.pair(n),()=>QT.cure(n)]),MAJS,8);
  else steps=pick(pool,10).map(n=>({q:mixedQ(n,pool),n}));
  startLesson({name:"練習",steps},"practice")}
 function renderPractice(){const d=due().length,p=learned().length;
@@ -233,7 +219,7 @@ function renderPractice(){const d=due().length,p=learned().length;
  <div class="box"><h3>🔁 每日複習</h3><p class="muted">${p?`今天有 <b>${d}</b> 張牌到期。答錯的牌會很快再出現，答對的會間隔越來越久。`:"先完成第一關，學過的牌就會出現在這裡。"}</p>
  <button type="button" class="btn w100" onclick="TL.startReview()">${d?"開始複習":"隨機複習 10 題"}</button></div>
  <div class="box"><h3>✨ 主題練習</h3><p class="muted">${p>=4?`從你學過的 ${p} 張牌出題`:"還沒學滿 4 張，先從 78 張出題"}，不扣愛心。</p>
- <div class="two">${b("mix","🎲","綜合","各種題型")}${b("img","🖼","看圖認牌","看牌面猜牌名")}${b("updown","🔃","正位還是逆位","分辨牌義")}${b("rev","🙃","逆位牌義","看逆位找意思")}${b("sym","🔍","牌面象徵","象徵出自哪張")}${b("flow","☯️","流變之輪","對牌與解藥")}${b("xsk","📘","學思酷","講義標題・心聲")}</div></div>`}
+ <div class="two">${b("mix","🎲","綜合","各種題型")}${b("img","🖼","看圖認牌","看牌面猜牌名")}${b("updown","🔃","正位還是逆位","分辨牌義")}${b("rev","🙃","逆位牌義","看逆位找意思")}${b("sym","🔍","牌面象徵","象徵出自哪張")}${b("xsk","📘","學思酷","講義標題・心聲")}</div></div>`}
 let dexF="all";
 function renderDex(){const lv=n=>ST.srs[n]?ST.srs[n].b:-1;
  const fl=ALL.filter(n=>dexF==="all"||(dexF==="learned"&&lv(n)>=0)||(dexF==="weak"&&lv(n)>=0&&lv(n)<2)||C(n).suit===dexF);
